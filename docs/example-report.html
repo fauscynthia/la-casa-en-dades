@@ -1,0 +1,401 @@
+<!doctype html>
+<!--
+  REPORT TEMPLATE for the catalonia-house-cost skill.
+  Copy this file, then change ONLY:
+    1. the JSON in the report-data script block (numbers + labels),
+    2. the prose in the regions marked "SLOT" (title, assumptions, listing checks,
+       due-diligence checklist, verify, caveats, optional buy-vs-rent).
+  Do NOT edit the calc and render script blocks: all down-payment maths, tables,
+  rate sensitivity, headline and detail sections are computed from the JSON, so they stay consistent when
+  the reader clicks a different row.
+-->
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compra a Girona — exemple</title>
+<style>
+  :root { --bg:#f6f8f9; --card:#fff; --ink:#1c2428; --muted:#5f6c73; --line:#dce3e7;
+          --accent:#1f6f78; --accent-bg:#e3f1f2; --warn:#8a6100; --warn-bg:#fff6dc; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14191c; --card:#1d2428; --ink:#e8eef0; --muted:#98a6ad; --line:#2f3a40;
+            --accent:#5fc0c9; --accent-bg:#1f3438; --warn:#e8bd5a; --warn-bg:#332b17; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:24px 16px 64px; }
+  h1,h2 { font-family:Georgia,"Times New Roman",serif; font-weight:600; line-height:1.25; }
+  h1 { font-size:1.7rem; margin:0 0 8px; }
+  h2 { font-size:1.25rem; margin:36px 0 10px; }
+  .assumptions,.note { color:var(--muted); font-size:.9rem; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:12px 0; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .card .big { font-family:Georgia,serif; font-size:1.7rem; color:var(--accent); }
+  .card .sub { color:var(--muted); font-size:.85rem; }
+  .scroll { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--card); }
+  table { border-collapse:collapse; width:100%; font-size:.92rem; min-width:520px; }
+  th,td { padding:9px 12px; text-align:right; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child,td:first-child { text-align:left; }
+  tr:last-child td { border-bottom:0; }
+  thead th { color:var(--muted); font-weight:600; font-size:.8rem; }
+  tbody.pick tr { cursor:pointer; }
+  tbody.pick tr:hover { background:var(--accent-bg); }
+  tr.sel { background:var(--accent-bg); font-weight:600; }
+  tr.total td { font-weight:700; border-top:2px solid var(--line); }
+  input[type=radio] { accent-color:var(--accent); margin-right:6px; }
+  .flags { background:var(--warn-bg); border:1px solid var(--warn); color:var(--ink);
+           border-radius:12px; padding:4px 16px; }
+  .flags strong { color:var(--warn); }
+  ul.check { list-style:none; padding:0; } ul.check li { padding:3px 0; }
+  ul.deal { list-style:none; padding:0; margin:4px 0 12px; } ul.deal li { padding:3px 0; }
+  .hint { color:var(--muted); font-size:.85rem; margin:6px 0; }
+  .error { background:#fee; color:#900; padding:12px; border-radius:8px; }
+  noscript p { background:var(--warn-bg); padding:10px 12px; border-radius:8px; }
+  /* Fit score: table on wide screens, one card per criterion on phones */
+  @media (max-width:640px) {
+    .scroll.fit { border:0; background:none; overflow:visible; }
+    table.fit { min-width:0; }
+    table.fit thead { display:none; }
+    table.fit tr { display:grid; grid-template-columns:1fr auto; gap:2px 12px; margin-bottom:8px;
+                   background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 14px; }
+    table.fit td { border:0; padding:0; white-space:normal; text-align:left; }
+    table.fit td:nth-child(1) { grid-area:1/1; font-weight:600; }
+    table.fit td:nth-child(5) { grid-area:1/2; text-align:right; font-weight:700; color:var(--accent); }
+    table.fit td:nth-child(3) { grid-area:2/1/3/3; }
+    table.fit td:nth-child(4) { grid-area:3/1; }
+    table.fit td:nth-child(2) { grid-area:3/2; text-align:right; }
+    table.fit td:nth-child(n+2)::before { content:attr(data-label) ": "; color:var(--muted); font-size:.8rem; }
+    table.fit td:nth-child(3)::before { content:none; }
+    table.fit td:nth-child(2), table.fit td:nth-child(4) { color:var(--muted); font-size:.85rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Girona (Eixample, c/ de la Rutlla) — 289.000 € segona mà · EXEMPLE</h1>
+<p class="assumptions"><strong>Supòsits:</strong> finançament 80% · valor cadastral pendent (IBI estimat ≈0,3% del preu) · comunitat 70 €/mes (de l'anunci) · hipoteca 2,5% fix a 30 anys (supòsit) · sense ITP reduït · tipus d'IBI 1,005% (web.girona.cat, 2026) · taxa de residus ≈180 €/any pis (est., Girona 2026)</p>
+<noscript><p>Aquest informe necessita JavaScript per mostrar les taules d'entrada. Obre'l en un navegador.</p></noscript>
+
+<h2>Principals alertes de l'anunci</h2>
+<div class="flags"><ul>
+  <li><strong>Edifici de 1975</strong> — tot i la "fachada rehabilitada en 2019", demaneu la ITE, les actes de la comunitat i si hi ha cap <strong>derrama</strong> aprovada o prevista (coberta, ascensor, baixants). Un edifici de 50 anys sol tenir obres pendents.</li>
+  <li><strong>"Certificado energético: E"</strong> amb gas natural — aïllament i finestres probablement antics: més despesa de calefacció i una possible obra de finestres/aïllament. Puja l'estimació d'obra un nivell.</li>
+  <li><strong>L'anunci no esmenta amiant ni cèdula d'habitabilitat</strong> — en un edifici anterior a 2002 cal preguntar per l'amiant (uralita, baixants, dipòsits) i confirmar que la cèdula és vigent; sense cèdula no es pot signar.</li>
+</ul></div>
+
+<h2>Puntuació d'encaix (personal: segons el perfil de criteris, no és un judici de mercat)</h2>
+<p><strong>Puntuació: 54–62 / 100</strong></p>
+<div class="scroll fit"><table class="fit">
+  <thead><tr><th>Criteri</th><th>Pes*</th><th>Valor trobat</th><th>Puntuació</th><th>Punts</th></tr></thead>
+  <tbody>
+    <tr><td>A peu fins a la Plaça del Vi (Barri Vell)</td><td>40</td><td>~12–17 min (est.; l'anunci diu 12 min al Barri Vell)</td><td>63–83%</td><td>25,2–33,1</td></tr>
+    <tr><td>Pàrquing privat</td><td>15</td><td>"Sin plaza de garaje" (pàrquing públic a 100 m)</td><td>0%</td><td>0</td></tr>
+    <tr><td>Llum</td><td>35</td><td>Terrassa al sud (40) + "muy luminoso" (30) + exterior 3a planta (30) (est.)</td><td>100%</td><td>35</td></tr>
+    <tr><td>Piscina i zones comunes</td><td>10</td><td>Cap esmentada</td><td>0%</td><td>0</td></tr>
+    <tr><td>Preu + obra (penalització)</td><td>−</td><td>extrem alt 343.600 €</td><td>—</td><td>−5,9</td></tr>
+  </tbody>
+</table></div>
+<p class="hint">*Pesos base del perfil ("casa en lloc de pis" té pes 0). Les files de penalització resten.</p>
+<p><strong>Requisits eliminatoris</strong></p>
+<ul class="deal">
+  <li>✓ Superfície útil ≥ 70 m²: 78 m² útils</li>
+  <li>✓ Habitacions ≥ 2: 3</li>
+  <li>✓ Banys ≥ 1: 2</li>
+  <li>✓ Preu ≤ 340.000 €: 289.000 €</li>
+  <li>✓ Balcó o terrassa: terrassa de 8 m² al sud — comproveu la fondària al plànol (una taula per a 8 necessita ~2,8–3 m)</li>
+  <li>✓ Exclusions (ocupat, nua propietat, llogater, HPO/VPO): cap esment</li>
+  <li>check · espai d'estar: "salón-comedor de 24 m² con cocina abierta" ✓</li>
+</ul>
+<p><strong>Estimació d'obra:</strong> base <em>Cosmètica</em> (edifici de 1975 "en buen estado", façana rehabilitada) <strong>+1 nivell</strong> per certificat E → <em>Parcial</em> (cuina/banys, finestres, alguns sistemes) → 31.200–54.600 € (est., 400–700 €/m² × 78 m²). Preu + obra = 320.200–343.600 € vs 320.000 € d'inici de penalització — <strong>al límit: comproveu-ho</strong> (si l'obra real és cosmètica, la penalització desapareix gairebé del tot).</p>
+
+<!-- GENERATED from report-data (do not edit) -->
+<h2 id="h-headline"></h2>
+<div class="cards" id="headline"></div>
+
+<h2 id="h-a"></h2>
+<p class="hint" id="hint"></p>
+<div class="scroll"><table id="tableA"></table></div>
+
+<h2 id="h-b"></h2>
+<div class="scroll"><table id="tableB"></table></div>
+<p class="note" id="tradeoff"></p>
+
+<h2 id="h-cash"></h2>
+<div class="scroll"><table id="cash"></table></div>
+
+<h2 id="h-recur"></h2>
+<div class="scroll"><table id="recurring"></table></div>
+<p class="note" id="recurNote"></p>
+
+<h2 id="h-rate"></h2>
+<div class="scroll" id="ratesWrap"><table id="rates"></table></div>
+<p class="note" id="rateNote"></p>
+
+<h2>Abans de comprar — llista de comprovacions</h2>
+<div class="flags"><p><strong>Més alertes de l'anunci</strong></p><ul>
+  <li><strong>"Sin plaza de garaje"</strong> — el pàrquing públic a 100 m és cost extra cada mes (no inclòs als números); pregunteu preu d'abonament o si hi ha places de lloguer a l'edifici.</li>
+  <li><strong>Calefacció individual de gas</strong> — demaneu l'edat de la caldera i l'última revisió; una caldera antiga és una despesa propera.</li>
+</ul></div>
+<ul class="check">
+  <li>☐ Nota simple — propietari confirmat, sense hipoteca/embargaments/servituds pendents</li>
+  <li>☐ Comunitat: certificat d'estar al corrent + actes recents + derrama pendent</li>
+  <li>☐ Rebut de l'IBI (dona també el valor cadastral real)</li>
+  <li>☐ Cèdula d'habitabilitat vigent + certificat energètic (E, confirmat a l'anunci)</li>
+  <li>☐ m² construïts: anunci (95/78) vs Cadastre vs realitat</li>
+  <li>☐ Edifici antic: ITE / historial estructural i d'humitats; amiant</li>
+  <li>☐ Tipus de contracte d'arres i data límit d'escriptura entesos</li>
+  <li>☐ Lliurament lliure d'ocupants (sense llogater ni empadronats)</li>
+</ul>
+
+<h2>Verifiqueu això (és el que més mou el número)</h2>
+<ul>
+  <li><strong>Valor cadastral</strong> — del rebut de l'IBI del venedor; ara l'IBI és una estimació (≈0,3% del preu, marge ampli).</li>
+  <li><strong>Tipus d'IBI</strong> — 1,005% (Girona, congelat fins al 2026; web.girona.cat).</li>
+  <li><strong>Taxa de residus</strong> — ≈180 €/any (est.); des del 2026 depèn dels m² cadastrals i del consum d'aigua.</li>
+  <li><strong>Comunitat i derrames</strong> — 70 €/mes segons l'anunci; confirmeu-ho i pregunteu per obres previstes.</li>
+  <li><strong>Tipus i termini reals de la hipoteca</strong> — substitueixen el 2,5% / 30 anys suposat.</li>
+</ul>
+
+<p class="note">Estimació de planificació, no assessorament formal; una gestoria o el banc confirmen les xifres finals. ITP segons el Decret llei 5/2025 (tota Catalunya, vigent el 2026). IBI i taxa de residus de la taula municipal de la skill (Girona, 2026). Si el banc taxa per sota del preu, la diferència surt de la vostra butxaca.</p>
+</main>
+
+<script type="application/json" id="report-data">
+{
+ "locale": "ca-ES",
+ "price": 289000,
+ "tax": 28900,
+ "fees": [
+  {
+   "label": "Notari",
+   "amount": 900
+  },
+  {
+   "label": "Registre de la Propietat",
+   "amount": 600
+  },
+  {
+   "label": "Gestoria",
+   "amount": 450
+  },
+  {
+   "label": "Taxació",
+   "amount": 450,
+   "lenderOnly": true
+  }
+ ],
+ "buffer": 7225,
+ "rate": 2.5,
+ "term": 30,
+ "compareTerm": 20,
+ "selectedDown": 20,
+ "recurring": [
+  {
+   "label": "IBI (≈0,3% del preu)",
+   "billed": "Anual (1–3 rebuts)",
+   "annual": 867,
+   "est": true
+  },
+  {
+   "label": "Taxa de residus",
+   "billed": "Anual (3 rebuts si domiciliat)",
+   "annual": 180,
+   "est": true
+  },
+  {
+   "label": "Comunitat (70 €/mes, segons l'anunci)",
+   "billed": "Mensual",
+   "annual": 840,
+   "cash": true
+  },
+  {
+   "label": "Assegurança de la llar",
+   "billed": "Anual",
+   "annual": 250,
+   "est": true
+  },
+  {
+   "label": "Reserva de manteniment (1%)",
+   "billed": "Reserva (no es factura)",
+   "annual": 2890,
+   "reserve": true
+  }
+ ],
+ "labels": {
+  "taxLabel": "ITP",
+  "mortgage": "Hipoteca (capital + interessos)",
+  "monthly": "Mensual",
+  "est": "est.",
+  "pending": "pendent",
+  "item": "Concepte",
+  "amount": "Import",
+  "billed": "Facturació",
+  "perYear": "Per any",
+  "perMonth": "Per mes (equiv.)",
+  "deposit": "Entrada",
+  "buffer": "Coixí recomanat",
+  "totalCash": "Total en efectiu per signar",
+  "total": "Total",
+  "down": "Entrada",
+  "cashToClose": "Efectiu per signar",
+  "loan": "Préstec",
+  "mortgageMo": "Hipoteca /mes",
+  "allInMo": "Tot inclòs /mes",
+  "totalInterest": "Interessos totals",
+  "deltaMo": "Δ /mes vs {term} anys",
+  "deltaInterest": "Δ interessos vs {term} anys",
+  "hHeadline": "Escenari seleccionat: {down}% d'entrada, hipoteca a {term} anys",
+  "hA": "Quanta entrada posar — hipoteca a {term} anys",
+  "hB": "El mateix, amb hipoteca a {compareTerm} anys",
+  "hCash": "1. Efectiu necessari per signar ({down}% d'entrada)",
+  "hRecur": "2. Cost recurrent de propietat ({down}% d'entrada, {term} anys)",
+  "hRate": "Sensibilitat al tipus (quota mensual, {down}% d'entrada, préstec de {loan})",
+  "rateTerm": "Tipus \\ Termini",
+  "years": "{years} anys",
+  "defaultTerm": "per defecte",
+  "rateNote": "Interessos totals al {rate}: {list}. Termini més curt = quota més alta, però molts menys interessos en total.",
+  "rateNoLoan": "Amb un 100% d'entrada no hi ha hipoteca, així que el tipus i el termini no apliquen.",
+  "hint": "Clica una fila per veure aquell escenari a les seccions de sota.",
+  "cardCash": "Efectiu per signar",
+  "cardCashSub": "≈ {pct}% del preu",
+  "cardMonthly": "Cost mensual de propietat",
+  "cardMonthlySub": "dels quals ≈ {cash} és sortida real cada mes (hipoteca + comunitat); la resta són rebuts anuals i la reserva teòrica",
+  "tradeoff": "L'efectiu per signar és idèntic a les dues taules. Cada 10% extra d'entrada estalvia interessos aproximadament al tipus de la hipoteca, però immobilitza aquests diners al pis.",
+  "recurNote": "Les xifres mensuals dels conceptes anuals són equivalents per pressupostar, no com surten realment del compte. Els conceptes pendents no compten als totals. Subministraments a part, segons el vostre consum."
+ }
+}
+</script>
+
+<script id="calc">
+// Pure maths — no DOM. Tested under node (see skill notes).
+function payment(loan, ratePct, years) {
+  if (loan <= 0) return 0;
+  const r = ratePct / 100 / 12, n = years * 12;
+  return r === 0 ? loan / n : loan * r / (1 - Math.pow(1 + r, -n));
+}
+function scenario(d, down, years) {
+  const deposit = d.price * down / 100, loan = d.price - deposit;
+  const fees = d.fees.filter(f => !(f.lenderOnly && loan === 0)).reduce((s, f) => s + f.amount, 0);
+  const cash = deposit + d.tax + fees + d.buffer;
+  const M = payment(loan, d.rate, years);
+  const fixedAnnual = d.recurring.reduce((s, x) => s + (x.annual || 0), 0);
+  return { down, deposit, loan, fees, cash, M, allIn: M + fixedAnnual / 12,
+           interest: M * years * 12 - loan };
+}
+</script>
+
+<script>
+// Fit-score phone cards: label each cell with its column header (works in any language).
+document.querySelectorAll('table.fit').forEach(t => {
+  const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+  t.querySelectorAll('tbody tr').forEach(tr =>
+    [...tr.children].forEach((td, i) => td.dataset.label = heads[i] || ''));
+});
+</script>
+<script id="render">
+(function () {
+  const $ = id => document.getElementById(id);
+  let d;
+  try { d = JSON.parse($('report-data').textContent); }
+  catch (e) { document.querySelector('main').insertAdjacentHTML('afterbegin',
+      '<p class="error">report-data is not valid JSON: ' + e.message + '</p>'); throw e; }
+
+  const L = d.labels, DOWNS = [20, 30, 40, 50, 60, 70, 80, 90, 100];
+  const eur = new Intl.NumberFormat(d.locale, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  const money = v => eur.format(Math.round(v));
+  const signed = v => (v > 0 ? '+' : v < 0 ? '−' : '') + eur.format(Math.abs(Math.round(v)));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+  const dash = '—';
+  const TERMS = [20, 25, 30], RATE_STEPS = [-0.5, 0, 0.5];
+  const pct = v => new Intl.NumberFormat(d.locale, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 2 }).format(v / 100);
+  let sel = DOWNS.includes(d.selectedDown) ? d.selectedDown : 20;
+
+  function pickRows(tbody) {
+    tbody.querySelectorAll('tr').forEach(tr => {
+      tr.addEventListener('click', () => { sel = Number(tr.dataset.down); render(); });
+    });
+  }
+  const radio = (down, name) =>
+    '<input type="radio" name="' + name + '" ' + (down === sel ? 'checked ' : '') +
+    'aria-label="' + down + '%">' + down + '%' + (down === sel ? ' ★' : '');
+
+  function render() {
+    const v = { down: sel, term: d.term, compareTerm: d.compareTerm };
+    const cur = scenario(d, sel, d.term);
+
+    $('h-headline').textContent = fill(L.hHeadline, v);
+    $('h-a').textContent = fill(L.hA, v);
+    $('h-b').textContent = fill(L.hB, v);
+    $('h-cash').textContent = fill(L.hCash, v);
+    $('h-recur').textContent = fill(L.hRecur, v);
+    $('hint').textContent = L.hint;
+    $('tradeoff').textContent = L.tradeoff;
+    $('recurNote').textContent = L.recurNote;
+
+    const trueCash = cur.M + d.recurring.filter(x => x.cash).reduce((s, x) => s + (x.annual || 0), 0) / 12;
+    $('headline').innerHTML =
+      '<div class="card"><div>' + esc(L.cardCash) + '</div><div class="big">' + money(cur.cash) + '</div>' +
+      '<div class="sub">' + esc(fill(L.cardCashSub, { pct: (cur.cash / d.price * 100).toFixed(1) })) + '</div></div>' +
+      '<div class="card"><div>' + esc(L.cardMonthly) + '</div><div class="big">' + money(cur.allIn) + '</div>' +
+      '<div class="sub">' + esc(fill(L.cardMonthlySub, { cash: money(trueCash) })) + '</div></div>';
+
+    const rowsA = DOWNS.map(p => {
+      const s = scenario(d, p, d.term);
+      return '<tr data-down="' + p + '"' + (p === sel ? ' class="sel"' : '') + '><td>' + radio(p, 'dA') + '</td><td>' +
+        money(s.cash) + '</td><td>' + money(s.loan) + '</td><td>' + (s.loan ? money(s.M) : dash) + '</td><td>' +
+        money(s.allIn) + '</td><td>' + (s.loan ? money(s.interest) : dash) + '</td></tr>';
+    }).join('');
+    $('tableA').innerHTML = '<thead><tr><th>' + esc(L.down) + '</th><th>' + esc(L.cashToClose) + '</th><th>' + esc(L.loan) +
+      '</th><th>' + esc(L.mortgageMo) + '</th><th>' + esc(L.allInMo) + '</th><th>' + esc(L.totalInterest) +
+      '</th></tr></thead><tbody class="pick">' + rowsA + '</tbody>';
+
+    const rowsB = DOWNS.map(p => {
+      const a = scenario(d, p, d.term), b = scenario(d, p, d.compareTerm);
+      return '<tr data-down="' + p + '"' + (p === sel ? ' class="sel"' : '') + '><td>' + radio(p, 'dB') + '</td><td>' +
+        (b.loan ? money(b.M) : dash) + '</td><td>' + money(b.allIn) + '</td><td>' +
+        (b.loan ? signed(b.M - a.M) : dash) + '</td><td>' + (b.loan ? signed(b.interest - a.interest) : dash) + '</td></tr>';
+    }).join('');
+    $('tableB').innerHTML = '<thead><tr><th>' + esc(L.down) + '</th><th>' + esc(L.mortgageMo) + '</th><th>' + esc(L.allInMo) +
+      '</th><th>' + esc(fill(L.deltaMo, v)) + '</th><th>' + esc(fill(L.deltaInterest, v)) +
+      '</th></tr></thead><tbody class="pick">' + rowsB + '</tbody>';
+    document.querySelectorAll('tbody.pick').forEach(pickRows);
+
+    const feeRows = d.fees.filter(f => !(f.lenderOnly && cur.loan === 0)).map(f =>
+      '<tr><td>' + esc(f.label) + ' (' + esc(L.est) + ')</td><td>' + money(f.amount) + '</td></tr>').join('');
+    $('cash').innerHTML = '<thead><tr><th>' + esc(L.item) + '</th><th>' + esc(L.amount) + '</th></tr></thead><tbody>' +
+      '<tr><td>' + esc(L.deposit) + ' (' + sel + '%)</td><td>' + money(cur.deposit) + '</td></tr>' +
+      '<tr><td>' + esc(L.taxLabel) + '</td><td>' + money(d.tax) + '</td></tr>' + feeRows +
+      '<tr><td>' + esc(L.buffer) + '</td><td>' + money(d.buffer) + '</td></tr>' +
+      '<tr class="total"><td>' + esc(L.totalCash) + '</td><td>' + money(cur.cash) + '</td></tr></tbody>';
+
+    const rec = d.recurring.map(x => '<tr><td>' + esc(x.label) + (x.est ? ' (' + esc(L.est) + ')' : '') + '</td><td>' +
+      esc(x.billed) + '</td><td>' + (x.annual == null ? esc(L.pending) : money(x.annual)) + '</td><td>' +
+      (x.annual == null ? dash : money(x.annual / 12)) + '</td></tr>').join('');
+    const fixedAnnual = d.recurring.reduce((s, x) => s + (x.annual || 0), 0);
+    $('recurring').innerHTML = '<thead><tr><th>' + esc(L.item) + '</th><th>' + esc(L.billed) + '</th><th>' + esc(L.perYear) +
+      '</th><th>' + esc(L.perMonth) + '</th></tr></thead><tbody>' +
+      (cur.loan ? '<tr><td>' + esc(L.mortgage) + '</td><td>' + esc(L.monthly) + '</td><td>' + money(cur.M * 12) + '</td><td>' + money(cur.M) + '</td></tr>' : '') +
+      rec + '<tr class="total"><td>' + esc(L.total) + '</td><td></td><td>' + money(cur.M * 12 + fixedAnnual) +
+      '</td><td>' + money(cur.allIn) + '</td></tr></tbody>';
+
+    $('h-rate').textContent = fill(L.hRate, { down: sel, loan: money(cur.loan) });
+    $('ratesWrap').hidden = !cur.loan;
+    if (cur.loan) {
+      const termHead = t => fill(L.years, { years: t }) + (t === d.term ? ' (' + L.defaultTerm + ')' : '');
+      $('rates').innerHTML = '<thead><tr><th>' + esc(L.rateTerm) + '</th>' +
+        TERMS.map(t => '<th>' + esc(termHead(t)) + '</th>').join('') + '</tr></thead><tbody>' +
+        RATE_STEPS.map(step => '<tr' + (step === 0 ? ' class="sel"' : '') + '><td>' + pct(d.rate + step) + '</td>' +
+          TERMS.map(t => '<td>' + money(payment(cur.loan, d.rate + step, t)) + '</td>').join('') + '</tr>').join('') +
+        '</tbody>';
+      const list = TERMS.map(t => fill(L.years, { years: t }) + ' ≈ ' + money(scenario(d, sel, t).interest)).join(' · ');
+      $('rateNote').textContent = fill(L.rateNote, { rate: pct(d.rate), list });
+    } else {
+      $('rateNote').textContent = L.rateNoLoan;
+    }
+  }
+  render();
+})();
+</script>
+</body>
+</html>
