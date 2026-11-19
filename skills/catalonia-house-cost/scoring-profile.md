@@ -39,21 +39,20 @@ penalty_max_points: 10        # linear in between; keep the "borderline: check" 
 walk_to_centre: 40
 house_over_flat: 0
 private_parking: 15
-light: 35
-pool_and_communal: 10         # private pool 100 / communal garden + pool 75 /
+light: 45
+pool_and_communal: 0          # private pool 100 / communal garden + pool 75 /
                               # communal pool 50 / communal garden 25 / none 0
 
 ## Walk to centre
 walk_curve: ≤8 min → 100 %, 15 → 70 %, 25 → 35 %, ≥40 → 0 %   # linear between points
 walk_target:                  # rules in order, first match wins
-  Girona: Plaça del Vi (Barri Vell)
   anywhere: the town's own historic centre — full credit, no cap
 
 ## Drive penalties (subtract only; never add points). "none" = skip.
-drive_airport: none           # e.g. "0 at ≤15 min → −10 at ≥60 min, linear;
-                              #  airports: GRO, BCN, REU; skipped in Girona, Barcelona, Reus"
-drive_big_city: none          # e.g. "0 at ≤15 min → −10 at ≥60 min, linear;
-                              #  cities: Girona, Barcelona, Tarragona, Lleida; skipped in those"
+drive_airport: none           # e.g. "0 at ≤30 min → −10 at ≥90 min, linear;
+                              #  airports: BCN; skipped in Barcelona"
+drive_big_city: none          # e.g. "0 at ≤30 min → −10 at ≥90 min, linear;
+                              #  cities: Barcelona; skipped in Barcelona"
 
 ## Change log
 - example profile shipped with the skill (the fictional Girona couple)

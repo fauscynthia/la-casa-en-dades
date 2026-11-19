@@ -2,8 +2,8 @@
 name: catalonia-house-cost
 description: >
   Full cost breakdown for buying a home anywhere in Catalonia, Spain. Built-in
-  verified tax data for Girona, Sabadell and towns in the Gironès, Vallès
-  Occidental and Tarragonès; web-search fallback for any other Catalan town.
+  verified tax data for Girona, Sabadell and towns in the Gironès and Vallès
+  Occidental; web-search fallback for any other Catalan town.
   Use whenever the user gives a property price there, pastes a listing, or asks
   what a flat/house costs: "upfront cash", "closing costs", "running costs",
   "ITP", "IBI", "taxa de residus"/"tasa de basuras", "quant costa", "m'ho puc
@@ -46,7 +46,7 @@ ordinances.
 
 | Municipality | Comarca | Urban IBI rate | Waste tax (domestic use) | Notes | Verified |
 |---|---|---|---|---|---|
-| Girona | Gironès | 1.005% | ≈€180/yr (est.) flat · ≈€260/yr (est.) house | Rate frozen through 2026 — one of the highest in Spain because Girona's cadastre is decades out of date, so cadastral values are low relative to market. 2026 waste-tax restructure: basic part by cadastral surface (7 bands) + variable part by water use, with smart-card discounts and non-user surcharges (~€63–136); exact amount depends on m² and water use | 2026 — web.girona.cat |
+| Girona | Gironès | 1.005% | ≈€180/yr (est.) flat · ≈€260/yr (est.) house | Rate frozen through 2026; higher than neighbouring Salt (0.769%). 2026 waste-tax restructure: basic part by cadastral surface (7 bands) + variable part by water use, with smart-card discounts and non-user surcharges (~€63–136); exact amount depends on m² and water use | 2026 — web.girona.cat |
 | Salt | Gironès | 0.769% | — | Verify waste tax at viladesalt.cat → Tributs → Ordenança Fiscal núm. 1 also confirms the IBI rate | 2026 — viladesalt.cat / seu-e.cat |
 | Sarrià de Ter | Gironès | — | — | Verify at sarriadeter.cat or seu-e.cat/ca/web/sarriadeter → ordenances fiscals | Pending — verify |
 | Quart | Gironès | — | — | Verify at quart.cat → Ordenances i reglaments, or seu-e.cat/ca/web/quart | Pending — verify |
@@ -65,7 +65,6 @@ ordinances.
 | Polinyà | Vallès Occidental | — | — | Verify at polinya.cat → ordenances fiscals; IBI rose 2.9% in 2025 vs. the prior year | Pending — verify |
 | Matadepera | Vallès Occidental | 0.48% | €190/yr (Nucli) · €225/yr (Eixample) · €280/yr (urbanitzacions) (est.) | Waste tax is zone-dependent — confirm which of the three tariff areas the property is in. IBI rate is from the Ministerio de Hacienda's official municipal tax-rate comparison (2024 dataset); Matadepera's council resolution for the 2026 ordinances (Oct 2025) stated tax rates were "not substantially modified," so this should still be current but isn't pulled from the ordinance text directly. Waste-tax figures come from a 2024 press comparison (Diari de Terrassa / Vacarisses ordinance article citing Matadepera as a neighbouring reference), not the ordinance itself — treat as directional and confirm on the actual receipt. Many Matadepera houses also sit within a private urbanització with its own separate security/road-maintenance fee, not covered by this table. | 2024 (IBI, Hacienda) / 2024 press est. (waste) — re-verify if a fresher source turns up |
 | Bellaterra | Vallès Occidental | 0.651% (Cerdanyola's rate) | — | Not an independent municipality — it's an EMD (entitat municipal descentralitzada) within Cerdanyola del Vallès, so IBI and waste tax follow Cerdanyola's ordinances (cerdanyola.cat → Normativa fiscal). IBI rate is Cerdanyola's 2025 figure; Cerdanyola's 2026 increases are reported as CPI-linked (<3%), so confirm the current-year rate before relying on it. Waste tax not yet found — verify at cerdanyola.cat. A court-ordered process to segregate Bellaterra from Cerdanyola (into Sant Cugat del Vallès) was under way as of late 2025 — flag this as an open administrative situation, not something to model | 2025 (IBI) — Ministerio de Hacienda via viviendade.com; verify against Cerdanyola's own ordenança fiscal for 2026 |
-| Altafulla | Tarragonès | ~0.97% (est., NOT confirmed for current year) | — | IBI rate was 0.88% in 2023; the council applied ~5% year-on-year increases in both the 2024 and 2025 exercicis (reported in local press), which projects to roughly 0.92% (2024) → 0.97% (2025). No 2026 figure has been confirmed — treat 0.97% as a rough placeholder only, re-derive from the current ordenança before using. Altafulla is also reported as having the highest average IBI bill of any Catalan municipality (~€1,907/yr average per property, 2024 press analysis) — a town-wide average, not a rate, but a strong signal this line matters here. Waste tax not found. Verify both at altafulla.cat → Ordenances or seu-e.cat/ca/web/altafulla → ordenances fiscals; year-to-year moves here have been large before (a past single-year jump of 4.5% IBI / 15% waste tax was reported), so always confirm the current year's figure, don't reuse an old one | 2025 (est., inferred from reported increases) — Altafulla Ràdio / TDB Actualitat; 2026 — pending, verify |
 
 **Search instructions for IBI** (when the rate is `—` or the verified year is stale):
 search that municipality's current-year Ordenances Fiscals. Many small Catalan
@@ -185,9 +184,10 @@ could be higher).
 
 **New build** → not ITP. Instead **10% IVA + 1.5% AJD = 11.5%** of price.
 
-**Reduced ITP (5%)** — only if it's the buyer's first habitual residence AND they're
-under the Catalan age cap AND under the income/price limits. This is narrow; default
-to NO. If the user says they qualify, apply 5% to the whole base and tell them to
+**Reduced ITP (5%)** — for a habitual residence when the buyer is **35 or younger** at
+signing AND their IRPF taxable base is **≤ €36,000** (age cap raised from 32 by
+Decret-llei 5/2025); other reduced rates exist (e.g. victims of gender violence). This
+is narrow; default to NO. If the user says they qualify, apply 5% to the whole base and tell them to
 confirm eligibility with a gestor.
 
 ### 1c. Transaction fees (buyer's side, resale)
@@ -200,8 +200,8 @@ Use these ranges; show a midpoint and note the range:
 | Gestoría (paperwork) | €300 – €600 |
 | Appraisal / tasación | €300 – €600 |
 
-Since the 2019 mortgage law (LCCI), the **bank** pays the AJD, notary, registry and
-gestoría on the **mortgage deed**. The buyer pays the items above (purchase deed +
+On the **mortgage deed**, the **bank** pays the AJD (since RDL 17/2018) and the notary,
+registry and gestoría (since the 2019 mortgage law, LCCI). The buyer pays the items above (purchase deed +
 the appraisal). Mortgage opening fee (comisión de apertura) is often **0** — default 0,
 flag if the user's offer has one.
 

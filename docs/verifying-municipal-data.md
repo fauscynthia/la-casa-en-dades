@@ -31,7 +31,7 @@ seller's IBI receipt. A wrong number that looks authoritative is worse than a bl
   the ordinance PDF.
 - **Web search misattributes seu-e.cat PDFs.** Document IDs are shared across towns, so
   search confidently returns another municipality's ordinance (real cases: a "Matadepera
-  IBI" PDF was Badalona's; an "Altafulla waste tax" PDF was Viladecans'). **Always confirm
+  IBI" PDF was Badalona's; a waste-tax PDF found for another town was Viladecans'). **Always confirm
   the municipality name printed inside the PDF.**
 - Some council sites have TLS certificate errors that block automated fetching; a browser
   can click through.
@@ -45,5 +45,5 @@ de Ramis, Sant Gregori, Celrà, Juià (Gironès); Badia del Vallès, Polinyà (V
 
 Partial: Salt (waste), Sant Quirze del Vallès (waste), Barberà del Vallès (waste),
 Castellar del Vallès (IBI is a 2024 press figure; waste), Terrassa (full waste tariff by
-property type), Altafulla (IBI is an estimate; waste), Matadepera and Bellaterra/Cerdanyola
+property type), Matadepera and Bellaterra/Cerdanyola
 (confirm against the current ordinance text).
