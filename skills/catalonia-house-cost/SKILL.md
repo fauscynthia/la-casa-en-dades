@@ -191,14 +191,28 @@ is narrow; default to NO. If the user says they qualify, apply 5% to the whole b
 confirm eligibility with a gestor.
 
 ### 1c. Transaction fees (buyer's side, resale)
-Use these ranges; show a midpoint and note the range:
+Use these ranges; show a midpoint and note the range. All amounts **include 21% IVA**
+(say so in the report). Notary and registry depend on the purchase price:
 
-| Item | Typical range |
+| Purchase price | Notary (compraventa deed) | Land registry |
+|---|---|---|
+| ≤ €150,000 | €500 – €1,150 | €350 – €600 |
+| €150,001 – €300,000 | €550 – €1,250 | €400 – €650 |
+| €300,001 – €600,000 | €650 – €1,450 | €450 – €700 |
+| > €600,000 | €800 – €1,600 | €500 – €800 |
+
+| Item | Typical range (any price) |
 |---|---|
-| Notary (compraventa deed) | €600 – €1,200 |
-| Land registry | €400 – €800 |
 | Gestoría (paperwork) | €300 – €600 |
 | Appraisal / tasación | €300 – €600 |
+
+Both fees follow official scales (notary: RD 1426/1989; registry: RD 1427/1989), whose
+value-based part grows slowly: from €150k to €1M it adds only ~€330 to the notary fee.
+Most of the bill is page and copy charges that don't depend on price. **Never estimate
+them as a flat % of the price** (the "0.2–0.5%" rule of thumb only holds near average
+prices; at €1M it would give €2,000–5,000). Bands verified against the BOE texts, Nov 2026; a
+reform of the registry scale was in draft (Ministerio de Justicia, Sep 2026): recheck
+before relying on the registry band.
 
 On the **mortgage deed**, the **bank** pays the AJD (since RDL 17/2018) and the notary,
 registry and gestoría (since the 2019 mortgage law, LCCI). The buyer pays the items above (purchase deed +
@@ -623,8 +637,8 @@ the mortgage rate but ties that cash up in the property.*
 |---|---|
 | Deposit ([100−ltv]% of price) | €[…] |
 | [ITP / IVA+AJD] | €[…] |
-| Notary | €[…] (est.) |
-| Land registry | €[…] (est.) |
+| Notary | €[…] (est., IVA incl.) |
+| Land registry | €[…] (est., IVA incl.) |
 | Gestoría | €[…] (est.) |
 | Appraisal | €[…] (est.) |
 | Recommended buffer | €[…] |
