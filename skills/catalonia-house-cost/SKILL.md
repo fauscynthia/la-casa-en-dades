@@ -161,8 +161,10 @@ Buy-vs-rent mode only (all optional, all flagged as assumptions):
 
 ### 1a. Deposit
 `deposit = price × (1 − ltv)`. With the default 80% LTV this is 20% of price.
-Note: banks lend against the **lower** of price or their appraisal; if the appraisal
-comes in under the price, the buyer funds the gap. Flag this as a risk, don't model it.
+Note: banks lend `ltv` × the **lower** of price or their appraisal (tasació). If the
+tasació comes in under the price, the buyer funds the gap in cash:
+`extra cash = ltv × (price − tasació)`. Don't model it in the tables; Block 5 (the
+tasació item) gives the figure for a tasació 5% under the price.
 
 ### 1b. Purchase tax — the largest cost
 **Resale** → ITP (Catalonia-wide, progressive, marginal brackets, since Decret-llei
@@ -386,6 +388,13 @@ the user can take to the seller, agent, gestor or notary:
 - **Arres contract** — understand the deposit type before paying: *arres penitencials*
   let either side withdraw (buyer forfeits the deposit, seller repays double); confirm
   which type and the completion deadline.
+- **Tasació (bank appraisal)** — the bank lends against the lower of the price and its
+  tasació, and a tasació under the agreed price is common. Always give the user's figure:
+  "if the tasació comes in 5% under the price, you need €[ltv × price × 0.05] more in
+  cash". Before signing arres, get the tasació (or at least the bank's approval), or add a
+  clause that returns the deposit if the mortgage is refused or the tasació comes in short.
+  The buyer may also bring their own tasació from a Bank of Spain–approved company, still
+  valid (6 months); the bank must accept it. Skip this item when paying 100% in cash.
 - **Tenancy/occupancy** — confirm the property is delivered vacant (no tenant, no
   registered occupants) unless explicitly agreed otherwise.
 
