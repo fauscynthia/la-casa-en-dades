@@ -14,7 +14,7 @@ Cada capítol afegeix una peça que funciona amb les anteriors.
 > any price. Released one chapter a week alongside a Catalan newsletter series. Chapter 01
 > is a skill that works
 > out everything buying a flat or house really costs in any Catalan town: cash to close,
-> monthly cost, rate and term sensitivity. No accounts to connect, no coding
+> monthly cost, mortgage on 30 vs 20 years, rate sensitivity. No accounts to connect, no coding
 > needed.
 
 ```mermaid
@@ -49,8 +49,8 @@ que costa comprar**:
   pis de segona mà amb hipoteca: 20% d'entrada + 10% d'ITP + ~2% de despeses ≈ un terç del
   preu);
 - el **cost mensual** de tenir-lo: hipoteca, IBI, taxa de residus, comunitat, assegurança;
-- amb un 20% d'**entrada** (o la que li diguis), com canvia la quota si el **tipus d'interès**
-  puja o baixa i amb hipoteca a 20, 25 o 30 anys;
+- amb un 20% d'**entrada** (o la que li diguis), la hipoteca a **30 i a 20 anys** i com canvia
+  la quota si el **tipus d'interès** puja o baixa;
 - una **llista de comprovacions** abans de signar res.
 
 L'informe és un fitxer que obres al navegador.

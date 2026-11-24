@@ -104,6 +104,11 @@
 <h2 id="h-headline"></h2>
 <div class="cards" id="headline"></div>
 
+<div id="termsWrap">
+<h2 id="h-b"></h2>
+<div class="scroll"><table id="terms"></table></div>
+</div>
+
 <h2 id="h-cash"></h2>
 <div class="scroll"><table id="cash"></table></div>
 
@@ -156,6 +161,7 @@
   "buffer": 7500,
   "rate": 2.9,
   "term": 30,
+  "compareTerm": 20,
   "selectedDown": 20,
   "recurring": [
     {"label": "IBI", "billed": "Annual", "annual": 900, "est": true},
@@ -169,6 +175,7 @@
     "item": "Item", "amount": "Amount", "billed": "Billed", "perYear": "Per year", "perMonth": "Per month (equiv.)",
     "deposit": "Deposit", "buffer": "Recommended buffer", "totalCash": "Total cash to close", "total": "Total",
     "hHeadline": "Your scenario: {down}% down, {term}-year mortgage",
+    "hB": "Mortgage over {term} vs {compareTerm} years ({down}% down)", "termCol": "Term", "mortgageMo": "Mortgage /mo", "allInMo": "All-in /mo", "totalInterest": "Total interest", "deltaMo": "Δ /mo vs {term}y", "deltaInterest": "Δ interest vs {term}y",
     "hCash": "1. Cash needed up front ({down}% down)", "hRecur": "2. Recurring cost of ownership ({down}% down, {term}y)",
     "hRate": "Rate sensitivity (monthly payment, {down}% down, {loan} loan)",
     "rateTerm": "Rate \\ Term", "years": "{years}y", "defaultTerm": "default",
@@ -232,7 +239,7 @@ document.querySelectorAll('table.fit').forEach(t => {
   }
 
   function render() {
-    const v = { down: sel, term: d.term };
+    const v = { down: sel, term: d.term, compareTerm: d.compareTerm };
     const cur = scenario(d, sel, d.term);
 
     $('h-headline').textContent = fill(L.hHeadline, v);
@@ -246,6 +253,20 @@ document.querySelectorAll('table.fit').forEach(t => {
       '<div class="sub">' + esc(fill(L.cardCashSub, { pct: (cur.cash / d.price * 100).toFixed(1) })) + '</div></div>' +
       '<div class="card"><div>' + esc(L.cardMonthly) + '</div><div class="big">' + money(cur.allIn) + '</div>' +
       '<div class="sub">' + esc(fill(L.cardMonthlySub, { cash: money(trueCash) })) + '</div></div>';
+
+    $('termsWrap').hidden = !cur.loan;
+    if (cur.loan) {
+      $('h-b').textContent = fill(L.hB, v);
+      const cmp = scenario(d, sel, d.compareTerm);
+      const termRow = (t, s, base) => '<tr' + (base ? '' : ' class="sel"') + '><td>' +
+        esc(fill(L.years, { years: t })) + (base ? '' : ' (' + esc(L.defaultTerm) + ')') + '</td><td>' +
+        money(s.M) + '</td><td>' + money(s.allIn) + '</td><td>' + money(s.interest) + '</td><td>' +
+        (base ? signed(s.M - base.M) : dash) + '</td><td>' + (base ? signed(s.interest - base.interest) : dash) + '</td></tr>';
+      $('terms').innerHTML = '<thead><tr><th>' + esc(L.termCol) + '</th><th>' + esc(L.mortgageMo) + '</th><th>' +
+        esc(L.allInMo) + '</th><th>' + esc(L.totalInterest) + '</th><th>' + esc(fill(L.deltaMo, v)) + '</th><th>' +
+        esc(fill(L.deltaInterest, v)) + '</th></tr></thead><tbody>' +
+        termRow(d.term, cur, null) + termRow(d.compareTerm, cmp, cur) + '</tbody>';
+    }
 
     const feeRows = d.fees.filter(f => !(f.lenderOnly && cur.loan === 0)).map(f =>
       '<tr><td>' + esc(f.label) + ' (' + esc(L.est) + ')</td><td>' + money(f.amount) + '</td></tr>').join('');

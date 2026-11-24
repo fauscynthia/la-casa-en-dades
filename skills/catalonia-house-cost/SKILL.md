@@ -11,8 +11,8 @@ description: >
   + town, in Catalan, Spanish or English. Also covers due diligence and
   buy-vs-rent. Outputs: (0) listing checks, (0b) for a pasted listing, a 0-100
   fit score vs the user's own criteria ("configura els meus criteris" sets them
-  up), (1) cash to close, (2) recurring cost, (3) the buyer's down payment (20%
-  default), (4) rate and term sensitivity, optional (5) buy-vs-rent. Does NOT assess
+  up), (1) cash to close, (2) recurring cost, (3) down payment (20% default)
+  on 30y vs 20y, (4) rate and term sensitivity, optional (5) buy-vs-rent. Does NOT assess
   mortgage affordability or judge if the price is fair. Replies in the user's
   language.
 ---
@@ -146,7 +146,8 @@ Optional (with defaults):
   house**; for a flat, if unknown, assume **€60/month (est.)** and flag it.
 - **mortgage_rate** — annual %, default **2.9% (assumed, fixed)**. Flag that the
   user should replace with their actual offer.
-- **mortgage_term_years** — default **30**. Block 4 also shows 20 and 25 years.
+- **mortgage_term_years** — default **30**. Block 3 always also shows a **20-year**
+  comparison (30-year if the user picked 20); Block 4 also shows 25 years.
 - **reduced_itp** — default **no**. See ITP section for when 5% might apply.
 
 Buy-vs-rent mode only (all optional, all flagged as assumptions):
@@ -304,6 +305,12 @@ the loan in Block 4; `report-template.html` computes all of them from `selectedD
 
 - `deposit = price × d` · `loan = price × (1 − d)`, with `d` = down-payment share.
 - At 100% there is no mortgage and **no appraisal fee** (only the lender needs it).
+
+**Term comparison** — one small table at the buyer's down payment, two rows: the chosen
+term (default 30y) and the comparison term (20y, or 30y if the user picked 20), each with
+mortgage /mo, all-in /mo, total interest, and for the comparison row the **difference**
+in monthly payment and total interest (shorter term: more per month, much less interest).
+`total interest = M × n − loan`. Hidden at 100% down.
 
 If the user asks how much to put down, don't recommend a percentage: every extra 10%
 down saves interest at roughly the mortgage rate but locks that cash into the property,
@@ -545,14 +552,14 @@ anchor below) because you quote it in your chat reply.
 Filling the JSON:
 - `price`, `tax` (ITP or IVA+AJD, from Block 1), `fees[]` (mark the appraisal
   `lenderOnly: true` so it drops out at 100% down), `buffer`, `rate`, `term` (default
-  30), `selectedDown` (default 20 = 100 − ltv; the page refuses anything outside 0–100).
+  30), `compareTerm` (20; 30 if `term` is 20), `selectedDown` (default 20 = 100 − ltv; the page refuses anything outside 0–100).
 - `recurring[]`: one entry per Block 2 line *except the mortgage* (the template adds
   it). `annual` in €/yr, `null` if pending; `est: true` for estimates; `cash: true` for
   community fees (counts toward "true monthly cash"); `reserve: true` for the
   maintenance reserve.
 - `labels`: every heading and column name **translated into the user's language**
   (keep the Catalan/Spanish tax terms untranslated, per "Language" above). Keep the
-  `{down}`, `{term}`, `{pct}`, `{cash}`, `{loan}`, `{years}`, `{rate}`,
+  `{down}`, `{term}`, `{compareTerm}`, `{pct}`, `{cash}`, `{loan}`, `{years}`, `{rate}`,
   `{list}` placeholders. Set `locale` to
   match (`es-ES`, `ca-ES`, `en-GB`).
 - Cash purchase (ltv = 0): `selectedDown: 100`.
@@ -603,6 +610,12 @@ price + work = €[range] vs €[penalty_start_eur] ([borderline: check] if the 
 - **Monthly cost of ownership: €[…]** — of which **≈€[…] is true monthly cash**
   (mortgage + comunidad); the rest is annual bills and the notional reserve, shown
   as a monthly equivalent.
+
+## Mortgage over [term] vs [compareTerm] years ([100−ltv]% down)  *(not at 100% down)*
+| Term | Mortgage /mo | All-in /mo | Total interest | Δ /mo vs [term]y | Δ interest vs [term]y |
+|---|---|---|---|---|---|
+| [term]y (default) | €[…] | €[…] | €[…] | — | — |
+| [compareTerm]y | €[…] | €[…] | €[…] | +€[…] | −€[…] |
 
 ## 1. Cash needed up front  (at [100−ltv]% down)
 | Item | Amount |
