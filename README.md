@@ -29,7 +29,7 @@ flowchart LR
 | | Capítol | |
 |---|---|---|
 | 00 | **Cada vespre m'arribaven una pila d'alertes de pisos** · el problema, i com és el sistema | 📖 [Recepta 00](https://cyncuriosia.substack.com/p/filtrar-alertes-pisos-ia) |
-| 01 | **El preu del pis no és el preu del pis** · el cost real de cada pis | ✅ [Recepta 01](https://cyncuriosia.substack.com/p/cost-real-comprar-pis) |
+| 01 | **El preu del pis no és el preu del pis** · el cost real de cada pis | ✅ [Recepta 01](https://cyncuriosia.substack.com/p/quant-costa-comprar-un-pis-catalunya) |
 | 02 | Com puntuar un pis · els teus criteris | Properament |
 | 03 | Tots els pisos en un sol lloc · la teva taula de seguiment | Properament |
 | 04 | Ja no cal que les llegeixis · tot plegat, cada vespre | Properament |
@@ -38,7 +38,7 @@ El capítol 00 no té res per instal·lar: explica el problema i ensenya el sist
 
 ## Capítol 01 · El cost real de cada pis
 
-📖 [Recepta 01](https://cyncuriosia.substack.com/p/cost-real-comprar-pis)
+📖 [Recepta 01](https://cyncuriosia.substack.com/p/quant-costa-comprar-un-pis-catalunya)
 
 **Què fa**
 
