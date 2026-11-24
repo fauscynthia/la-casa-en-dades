@@ -14,7 +14,7 @@ Cada capítol afegeix una peça que funciona amb les anteriors.
 > any price. Released one chapter a week alongside a Catalan newsletter series. Chapter 01
 > is a skill that works
 > out everything buying a flat or house really costs in any Catalan town: cash to close,
-> monthly cost, down-payment tables on 30 vs 20 years. No accounts to connect, no coding
+> monthly cost, rate and term sensitivity. No accounts to connect, no coding
 > needed.
 
 ```mermaid
@@ -49,12 +49,11 @@ que costa comprar**:
   pis de segona mà amb hipoteca: 20% d'entrada + 10% d'ITP + ~2% de despeses ≈ un terç del
   preu);
 - el **cost mensual** de tenir-lo: hipoteca, IBI, taxa de residus, comunitat, assegurança;
-- quanta **entrada** posar, del 20% al 100%, amb hipoteca a 30 i a 20 anys;
-- com canvia la quota si el **tipus d'interès** puja o baixa;
+- amb un 20% d'**entrada** (o la que li diguis), com canvia la quota si el **tipus d'interès**
+  puja o baixa i amb hipoteca a 20, 25 o 30 anys;
 - una **llista de comprovacions** abans de signar res.
 
-L'informe és un fitxer que obres al navegador: hi pots clicar una altra entrada i els
-números es recalculen.
+L'informe és un fitxer que obres al navegador.
 
 👉 **[Mira un informe d'exemple](https://fauscynthia.github.io/la-casa-en-dades/example-report.html)**
 («289.000 € a Girona», un pis inventat). Inclou la puntuació d'encaix d'una parella
@@ -81,7 +80,7 @@ d'exemple; la teva arriba al capítol 02.
 - Enganxa l'enllaç o el text d'un anunci → l'informe complet.
 - Enganxa **diversos anuncis o preus** alhora (fins a 10) → primer una taula resum, un pis
   per fila, i després tries de quins vols l'informe complet.
-- «Tinc 90.000 € estalviats, quina entrada em convé?» (mira les taules d'entrada)
+- «I amb un 30% d'entrada?» (refà l'informe amb l'entrada que diguis)
 - «Comprar o llogar? El lloguer seria de 1.100 € al mes.»
 - «Què he de comprovar abans de signar les arres?»
 

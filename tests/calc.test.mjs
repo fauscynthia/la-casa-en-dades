@@ -25,9 +25,9 @@ const base = {
 };
 
 test('payment matches the standard annuity formula', () => {
-  // 240,000 at 2.5% — the SKILL.md sanity anchor says ≈ €948/mo over 30y, ≈ €1,272 over 20y
-  near(payment(240000, 2.5, 30), 948.29, 0.5);
-  near(payment(240000, 2.5, 20), 1271.77, 0.5);
+  // 240,000 at 2.9% — the SKILL.md sanity anchor says ≈ €999/mo over 30y, ≈ €1,319 over 20y
+  near(payment(240000, 2.9, 30), 998.95, 0.5);
+  near(payment(240000, 2.9, 20), 1319.05, 0.5);
   // and at 3.4%, an independent check of the formula
   near(payment(240000, 3.4, 20), 1379.73, 0.5);
   near(payment(240000, 3.4, 30), 1064.37, 0.5);

@@ -5,9 +5,9 @@
     1. the JSON in the report-data script block (numbers + labels),
     2. the prose in the regions marked "SLOT" (title, assumptions, listing checks,
        due-diligence checklist, verify, caveats, optional buy-vs-rent).
-  Do NOT edit the calc and render script blocks: all down-payment maths, tables,
-  rate sensitivity, headline and detail sections are computed from the JSON, so they stay consistent when
-  the reader clicks a different row.
+  Do NOT edit the calc and render script blocks: the deposit scenario (selectedDown),
+  rate sensitivity, headline and detail sections are computed from the JSON, so they stay
+  consistent with each other.
 -->
 <html lang="en">
 <head>
@@ -38,11 +38,8 @@
   th:first-child,td:first-child { text-align:left; }
   tr:last-child td { border-bottom:0; }
   thead th { color:var(--muted); font-weight:600; font-size:.8rem; }
-  tbody.pick tr { cursor:pointer; }
-  tbody.pick tr:hover { background:var(--accent-bg); }
   tr.sel { background:var(--accent-bg); font-weight:600; }
   tr.total td { font-weight:700; border-top:2px solid var(--line); }
-  input[type=radio] { accent-color:var(--accent); margin-right:6px; }
   .flags { background:var(--warn-bg); border:1px solid var(--warn); color:var(--ink);
            border-radius:12px; padding:4px 16px; }
   .flags strong { color:var(--warn); }
@@ -77,7 +74,7 @@
 <h1>[Municipality] purchase — €[price] [resale/new build]</h1>
 <p class="assumptions">[Assumptions used: LTV · valor catastral · comunidad · mortgage rate/term · reduced ITP? · IBI rate + source]</p>
 
-<noscript><p>This report needs JavaScript to show the down-payment tables. Open it in a web browser or in Claude.</p></noscript>
+<noscript><p>This report needs JavaScript to show the cost tables. Open it in a web browser or in Claude.</p></noscript>
 
 <!-- SLOT: top red flags (only if a listing was pasted; delete this whole block otherwise).
      At most 3, the most serious first. The rest go in the bottom checklist section. -->
@@ -106,14 +103,6 @@
 <!-- GENERATED from report-data (do not edit) -->
 <h2 id="h-headline"></h2>
 <div class="cards" id="headline"></div>
-
-<h2 id="h-a"></h2>
-<p class="hint" id="hint"></p>
-<div class="scroll"><table id="tableA"></table></div>
-
-<h2 id="h-b"></h2>
-<div class="scroll"><table id="tableB"></table></div>
-<p class="note" id="tradeoff"></p>
 
 <h2 id="h-cash"></h2>
 <div class="scroll"><table id="cash"></table></div>
@@ -165,9 +154,8 @@
     {"label": "Appraisal", "amount": 450, "lenderOnly": true}
   ],
   "buffer": 7500,
-  "rate": 2.5,
+  "rate": 2.9,
   "term": 30,
-  "compareTerm": 20,
   "selectedDown": 20,
   "recurring": [
     {"label": "IBI", "billed": "Annual", "annual": 900, "est": true},
@@ -180,20 +168,14 @@
     "taxLabel": "ITP", "mortgage": "Mortgage (P&I)", "monthly": "Monthly", "est": "est.", "pending": "pending",
     "item": "Item", "amount": "Amount", "billed": "Billed", "perYear": "Per year", "perMonth": "Per month (equiv.)",
     "deposit": "Deposit", "buffer": "Recommended buffer", "totalCash": "Total cash to close", "total": "Total",
-    "down": "Down", "cashToClose": "Cash to close", "loan": "Loan", "mortgageMo": "Mortgage /mo",
-    "allInMo": "All-in /mo", "totalInterest": "Total interest",
-    "deltaMo": "Δ /mo vs {term}y", "deltaInterest": "Δ interest vs {term}y",
-    "hHeadline": "Selected scenario: {down}% down, {term}-year mortgage",
-    "hA": "How much to put down — {term}-year mortgage", "hB": "Same, with a {compareTerm}-year mortgage",
+    "hHeadline": "Your scenario: {down}% down, {term}-year mortgage",
     "hCash": "1. Cash needed up front ({down}% down)", "hRecur": "2. Recurring cost of ownership ({down}% down, {term}y)",
     "hRate": "Rate sensitivity (monthly payment, {down}% down, {loan} loan)",
     "rateTerm": "Rate \\ Term", "years": "{years}y", "defaultTerm": "default",
     "rateNote": "Lifetime interest at {rate}: {list}. Shorter term = higher monthly, much less interest overall.",
     "rateNoLoan": "No mortgage at 100% down, so the rate and term don't apply.",
-    "hint": "Click a row to see that scenario in the sections below.",
     "cardCash": "Cash to close", "cardCashSub": "≈ {pct}% of price",
     "cardMonthly": "Monthly cost of ownership", "cardMonthlySub": "of which ≈ {cash} is true monthly cash (mortgage + community fees); the rest is annual bills and the notional reserve",
-    "tradeoff": "Cash to close is identical in both tables. Each extra 10% down saves interest at about the mortgage rate but ties that cash up in the property.",
     "recurNote": "Per-month figures for annual items are budgeting equivalents, not how the cash leaves your account. Pending items are excluded from totals."
   }
 }
@@ -233,7 +215,7 @@ document.querySelectorAll('table.fit').forEach(t => {
   catch (e) { document.querySelector('main').insertAdjacentHTML('afterbegin',
       '<p class="error">report-data is not valid JSON: ' + e.message + '</p>'); throw e; }
 
-  const L = d.labels, DOWNS = [20, 30, 40, 50, 60, 70, 80, 90, 100];
+  const L = d.labels;
   const eur = new Intl.NumberFormat(d.locale, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   const money = v => eur.format(Math.round(v));
   const signed = v => (v > 0 ? '+' : v < 0 ? '−' : '') + eur.format(Math.abs(Math.round(v)));
@@ -242,28 +224,20 @@ document.querySelectorAll('table.fit').forEach(t => {
   const dash = '—';
   const TERMS = [20, 25, 30], RATE_STEPS = [-0.5, 0, 0.5];
   const pct = v => new Intl.NumberFormat(d.locale, { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 2 }).format(v / 100);
-  let sel = DOWNS.includes(d.selectedDown) ? d.selectedDown : 20;
-
-  function pickRows(tbody) {
-    tbody.querySelectorAll('tr').forEach(tr => {
-      tr.addEventListener('click', () => { sel = Number(tr.dataset.down); render(); });
-    });
+  const sel = d.selectedDown;
+  if (typeof sel !== 'number' || sel < 0 || sel > 100) {
+    const msg = 'report-data selectedDown must be a number from 0 to 100, got ' + JSON.stringify(sel);
+    document.querySelector('main').insertAdjacentHTML('afterbegin', '<p class="error">' + esc(msg) + '</p>');
+    throw new Error(msg);
   }
-  const radio = (down, name) =>
-    '<input type="radio" name="' + name + '" ' + (down === sel ? 'checked ' : '') +
-    'aria-label="' + down + '%">' + down + '%' + (down === sel ? ' ★' : '');
 
   function render() {
-    const v = { down: sel, term: d.term, compareTerm: d.compareTerm };
+    const v = { down: sel, term: d.term };
     const cur = scenario(d, sel, d.term);
 
     $('h-headline').textContent = fill(L.hHeadline, v);
-    $('h-a').textContent = fill(L.hA, v);
-    $('h-b').textContent = fill(L.hB, v);
     $('h-cash').textContent = fill(L.hCash, v);
     $('h-recur').textContent = fill(L.hRecur, v);
-    $('hint').textContent = L.hint;
-    $('tradeoff').textContent = L.tradeoff;
     $('recurNote').textContent = L.recurNote;
 
     const trueCash = cur.M + d.recurring.filter(x => x.cash).reduce((s, x) => s + (x.annual || 0), 0) / 12;
@@ -272,27 +246,6 @@ document.querySelectorAll('table.fit').forEach(t => {
       '<div class="sub">' + esc(fill(L.cardCashSub, { pct: (cur.cash / d.price * 100).toFixed(1) })) + '</div></div>' +
       '<div class="card"><div>' + esc(L.cardMonthly) + '</div><div class="big">' + money(cur.allIn) + '</div>' +
       '<div class="sub">' + esc(fill(L.cardMonthlySub, { cash: money(trueCash) })) + '</div></div>';
-
-    const rowsA = DOWNS.map(p => {
-      const s = scenario(d, p, d.term);
-      return '<tr data-down="' + p + '"' + (p === sel ? ' class="sel"' : '') + '><td>' + radio(p, 'dA') + '</td><td>' +
-        money(s.cash) + '</td><td>' + money(s.loan) + '</td><td>' + (s.loan ? money(s.M) : dash) + '</td><td>' +
-        money(s.allIn) + '</td><td>' + (s.loan ? money(s.interest) : dash) + '</td></tr>';
-    }).join('');
-    $('tableA').innerHTML = '<thead><tr><th>' + esc(L.down) + '</th><th>' + esc(L.cashToClose) + '</th><th>' + esc(L.loan) +
-      '</th><th>' + esc(L.mortgageMo) + '</th><th>' + esc(L.allInMo) + '</th><th>' + esc(L.totalInterest) +
-      '</th></tr></thead><tbody class="pick">' + rowsA + '</tbody>';
-
-    const rowsB = DOWNS.map(p => {
-      const a = scenario(d, p, d.term), b = scenario(d, p, d.compareTerm);
-      return '<tr data-down="' + p + '"' + (p === sel ? ' class="sel"' : '') + '><td>' + radio(p, 'dB') + '</td><td>' +
-        (b.loan ? money(b.M) : dash) + '</td><td>' + money(b.allIn) + '</td><td>' +
-        (b.loan ? signed(b.M - a.M) : dash) + '</td><td>' + (b.loan ? signed(b.interest - a.interest) : dash) + '</td></tr>';
-    }).join('');
-    $('tableB').innerHTML = '<thead><tr><th>' + esc(L.down) + '</th><th>' + esc(L.mortgageMo) + '</th><th>' + esc(L.allInMo) +
-      '</th><th>' + esc(fill(L.deltaMo, v)) + '</th><th>' + esc(fill(L.deltaInterest, v)) +
-      '</th></tr></thead><tbody class="pick">' + rowsB + '</tbody>';
-    document.querySelectorAll('tbody.pick').forEach(pickRows);
 
     const feeRows = d.fees.filter(f => !(f.lenderOnly && cur.loan === 0)).map(f =>
       '<tr><td>' + esc(f.label) + ' (' + esc(L.est) + ')</td><td>' + money(f.amount) + '</td></tr>').join('');

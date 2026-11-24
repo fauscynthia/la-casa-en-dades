@@ -2,7 +2,8 @@
 """Validate the skills and package them as upload-ready zips.
 
   python3 build.py --check      validate only (what CI runs)
-  python3 build.py              validate + write dist/<skill>.zip (public versions)
+  python3 build.py              validate + write dist/<skill>.zip (public versions), plus a
+                                .skill copy of each for claude.ai's "Replace skill" dialog
   python3 build.py --personal   also write dist/personal/<skill>.zip with the files in
                                 personal/<skill>/ swapped in; if personal/copy-to.txt names a
                                 folder, copy them there too
@@ -88,6 +89,10 @@ def write_zip(folder: Path, out: Path, overlays: list[Path] = ()) -> None:
         for rel, src in sorted(files.items()):
             zf.write(src, Path(folder.name) / rel)
     print(f"  wrote {out.relative_to(ROOT)}")
+    # claude.ai's "Replace skill" dialog takes .skill (same zip, other extension), not .zip.
+    skill = out.with_suffix(".skill")
+    shutil.copy2(out, skill)
+    print(f"  wrote {skill.relative_to(ROOT)}")
 
 
 def main() -> None:
@@ -122,8 +127,9 @@ def main() -> None:
             out = DIST / "personal" / f"{f.name}.zip"
             write_zip(f, out, [PERSONAL / f.name])
             if copy_to:
-                shutil.copy2(out, copy_to / out.name)
-                print(f"  copied to {copy_to / out.name}")
+                for built in (out, out.with_suffix(".skill")):
+                    shutil.copy2(built, copy_to / built.name)
+                    print(f"  copied to {copy_to / built.name}")
 
 
 if __name__ == "__main__":

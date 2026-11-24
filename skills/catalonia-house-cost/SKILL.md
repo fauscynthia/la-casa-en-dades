@@ -11,8 +11,8 @@ description: >
   + town, in Catalan, Spanish or English. Also covers due diligence and
   buy-vs-rent. Outputs: (0) listing checks, (0b) for a pasted listing, a 0-100
   fit score vs the user's own criteria ("configura els meus criteris" sets them
-  up), (1) cash to close, (2) recurring cost, (3) 20-100% down payment on 30y
-  vs 20y, (4) rate sensitivity, optional (5) buy-vs-rent. Does NOT assess
+  up), (1) cash to close, (2) recurring cost, (3) the buyer's down payment (20%
+  default), (4) rate and term sensitivity, optional (5) buy-vs-rent. Does NOT assess
   mortgage affordability or judge if the price is fair. Replies in the user's
   language.
 ---
@@ -46,7 +46,7 @@ ordinances.
 
 | Municipality | Comarca | Urban IBI rate | Waste tax (domestic use) | Notes | Verified |
 |---|---|---|---|---|---|
-| Girona | Gironès | 1.005% | ≈€180/yr (est.) flat · ≈€260/yr (est.) house | Rate frozen through 2026; higher than neighbouring Salt (0.769%). 2026 waste-tax restructure: basic part by cadastral surface (7 bands) + variable part by water use, with smart-card discounts and non-user surcharges (~€63–136); exact amount depends on m² and water use | 2026 — web.girona.cat |
+| Girona | Gironès | 1.041% | ≈€180/yr (est.) flat · ≈€260/yr (est.) house | Residential rate (OF IBI art. 7); offices, commercial, industrial and leisure above a cadastral-value threshold pay 1.222%. Higher than neighbouring Salt (0.769%). 2026 waste-tax restructure: basic part by cadastral surface (7 bands) + variable part by water use, with smart-card discounts and non-user surcharges (~€63–136); exact amount depends on m² and water use | 2026 — Ordenances fiscals 2026, seu.girona.cat |
 | Salt | Gironès | 0.769% | — | Verify waste tax at viladesalt.cat → Tributs → Ordenança Fiscal núm. 1 also confirms the IBI rate | 2026 — viladesalt.cat / seu-e.cat |
 | Sarrià de Ter | Gironès | — | — | Verify at sarriadeter.cat or seu-e.cat/ca/web/sarriadeter → ordenances fiscals | Pending — verify |
 | Quart | Gironès | — | — | Verify at quart.cat → Ordenances i reglaments, or seu-e.cat/ca/web/quart | Pending — verify |
@@ -87,7 +87,7 @@ the same way and add a row once you've found it.
 ## How to run it
 
 **Default run** (any time a price is given): produce Block 1 (upfront cash), Block 2
-(recurring), Block 3 (down-payment scenarios), Block 4 (rate sensitivity) and Block 5
+(recurring), Block 3 (down payment), Block 4 (rate sensitivity) and Block 5
 (due-diligence checklist — near the end, after rate sensitivity; when a listing was
 pasted, its **top 3 red flags** open the report, see "Output format").
 When a **listing** was pasted (URL or description), also produce Block 6 (personal fit
@@ -119,7 +119,7 @@ that is always a default run with the full report, whatever else is in the conve
 
 1. Cap at **10**. If there are more, take the first 10 and say how many were left out.
 2. Reply first with **one summary table in chat**, one row per flat: listing (title or
-   price + town), price, usable m², cash to close and monthly cost for the ★ scenario
+   price + town), price, usable m², cash to close and monthly cost for the default scenario
    (default down payment and term), fit score (only for pasted listings with a set-up
    profile, else "—"). Under it: the defaults used, once for all rows, and which flats
    share a town, price and size (possible duplicates).
@@ -137,16 +137,16 @@ Required:
 
 Optional (with defaults):
 - **property_type** — `resale` (default) or `new_build`.
-- **ltv** — loan-to-value, default **80%**. Deposit = price × (1 − ltv).
-  Set ltv = 0 for a cash purchase (then there is no deposit and no mortgage payment).
+- **ltv** — loan-to-value, default **80%** (a 20% down payment, the usual case).
+  Deposit = price × (1 − ltv). If the user states a deposit (as % or €), derive ltv from
+  it. Set ltv = 0 for a cash purchase (then there is no mortgage payment).
 - **valor_catastral** — the cadastral value from the seller's latest IBI receipt.
   If unknown, estimate (see IBI section) and flag it loudly.
 - **comunidad_monthly** — community fees, € / month. Default **0 for a detached
   house**; for a flat, if unknown, assume **€60/month (est.)** and flag it.
-- **mortgage_rate** — annual %, default **2.5% (assumed, fixed)**. Flag that the
+- **mortgage_rate** — annual %, default **2.9% (assumed, fixed)**. Flag that the
   user should replace with their actual offer.
-- **mortgage_term_years** — default **30**. Block 3 always also shows a **20-year**
-  comparison (30-year if the user picked 20).
+- **mortgage_term_years** — default **30**. Block 4 also shows 20 and 25 years.
 - **reduced_itp** — default **no**. See ITP section for when 5% might apply.
 
 Buy-vs-rent mode only (all optional, all flagged as assumptions):
@@ -295,38 +295,20 @@ reserve, not a bill. For a flat, note part of this is already covered by the com
 Utilities (water, electricity, gas, internet) are lifestyle costs, not property-specific
 — mention them as a separate line the user adds from their own usage, don't invent a number.
 
-## Block 3 — Down-payment scenarios
+## Block 3 — Down payment
 
-How much to put down is the biggest lever the buyer controls. Show it as a table across
-**down payments of 20%, 30%, 40% … 100%** (nine rows, 10-point steps). 20% is the floor:
-Spanish banks rarely lend above 80% of value on a resale. For a cash
-purchase (ltv = 0) the tables still show, with the 100% row selected. The
-`report-template.html` computes these tables from the formulas below — they are the
-spec it implements, not steps for you to do by hand.
+The report shows **one scenario: the buyer's own down payment** — 20% by default
+(Spanish banks rarely lend above 80% of value on a resale), the figure the user gives,
+or 100% for a cash purchase. It sets the deposit in Block 1, the mortgage in Block 2 and
+the loan in Block 4; `report-template.html` computes all of them from `selectedDown`.
 
-For each row, with `d` = down-payment share:
-- `deposit = price × d` · `loan = price × (1 − d)`
-- `cash to close = deposit + purchase tax + fees + buffer` (Block 1). Tax, fees and
-  buffer are identical in every row, so cash rises by `price × 10%` per row. **At
-  100% drop the appraisal fee** (only the lender needs it).
-- `M` = monthly mortgage from 2a for the **chosen term** (default 30y) and again for
-  the **comparison term** (20y, or 30y if the user picked 20); `total interest = M × n − loan`. At 100% the mortgage is €0 — show "—".
-- `all-in monthly = M + (annual recurring items from Block 2 excluding the mortgage) ÷ 12`.
-  Those items don't depend on the down payment, so compute them once.
+- `deposit = price × d` · `loan = price × (1 − d)`, with `d` = down-payment share.
+- At 100% there is no mortgage and **no appraisal fee** (only the lender needs it).
 
-Present **two tables with the same rows**:
-- **Table A** — chosen term (default 30y), full columns: down %, cash to close, loan,
-  mortgage /mo, all-in /mo, total interest. Mark the row matching the user's `ltv`
-  with ★.
-- **Table B** — comparison term, only what changes: mortgage /mo, all-in /mo, and the
-  **difference vs Table A** for monthly payment and total interest (a shorter term costs
-  more per month and less interest overall). Cash to close is the same in both, so don't
-  repeat it. The comparison term is 20y, or 30y if the user picked 20y.
-
-Add one line under the tables: every extra 10% down saves interest at roughly the
-mortgage rate but locks that cash into the property — the alternative use of the money
-(savings, renovation budget, emergency fund) is the real trade-off. Do not recommend a
-percentage.
+If the user asks how much to put down, don't recommend a percentage: every extra 10%
+down saves interest at roughly the mortgage rate but locks that cash into the property,
+and the alternative use of the money (savings, renovation budget, emergency fund) is the
+real trade-off. Offer to rerun the report with the down payment they want to compare.
 
 ## Block 4 — Rate sensitivity
 
@@ -334,18 +316,16 @@ The mortgage rate and term are decisions, not fixed facts, and they move the mon
 payment and lifetime interest a lot. Show a small grid so the trade-off is visible
 instead of buried in one assumed number.
 
-The report template computes this grid from the JSON and recalculates it when the reader
-picks a different down payment, so don't hand-compute it. It shows the monthly payment
+The report template computes this grid from the JSON, so don't hand-compute it. It shows the monthly payment
 `M` (formula in 2a) and **total interest = (M × n) − loan** for these combinations:
 
 - Terms: **20, 25, 30 years**.
-- Rates: the assumed/given rate, and that rate **±0.5 points** (e.g. 2.0 / 2.5 / 3.0).
+- Rates: the assumed/given rate, and that rate **±0.5 points** (e.g. 2.4 / 2.9 / 3.4).
 
 It renders as a compact table of monthly payments (the chosen term, 30y by default, marked as the default), plus
 a one-line note on lifetime interest at the chosen rate for each term (shorter term =
-higher monthly, much lower total interest). The grid uses the loan for the selected
-down-payment row, starting at the user's `ltv`; at 100% down it is replaced by a one-line
-"no mortgage" note.
+higher monthly, much lower total interest). The grid uses the loan at the buyer's down
+payment; at 100% down it is replaced by a one-line "no mortgage" note.
 
 ## Block 5 — Due-diligence checklist ("Listing details to check")
 
@@ -557,30 +537,27 @@ publish it as an artifact unless the user asks for a shareable link.
 
 **Build it from `report-template.html`** (in this skill's folder): copy it, then change
 only (1) the JSON in `<script id="report-data">` and (2) the prose in the regions marked
-`SLOT`. **Never edit the `calc` and `render` scripts.** The page is interactive: the
-reader clicks a row in either down-payment table to move the ★, and the headline cards,
-"Cash needed up front", "Recurring cost" and rate sensitivity sections update to that
-scenario. The
-template computes every down-payment and rate-sensitivity number itself from the JSON, so don't hand-compute
-the tables — but do work out the headline for the default row (use the sanity anchor
-below) because you quote it in your chat reply.
+`SLOT`. **Never edit the `calc` and `render` scripts.** The template computes the
+headline cards, "Cash needed up front", "Recurring cost" and rate sensitivity from the
+JSON, so don't hand-compute the tables — but do work out the headline (use the sanity
+anchor below) because you quote it in your chat reply.
 
 Filling the JSON:
 - `price`, `tax` (ITP or IVA+AJD, from Block 1), `fees[]` (mark the appraisal
   `lenderOnly: true` so it drops out at 100% down), `buffer`, `rate`, `term` (default
-  30), `compareTerm` (20; 30 if `term` is 20), `selectedDown` (default 20 = 100 − ltv).
+  30), `selectedDown` (default 20 = 100 − ltv; the page refuses anything outside 0–100).
 - `recurring[]`: one entry per Block 2 line *except the mortgage* (the template adds
   it). `annual` in €/yr, `null` if pending; `est: true` for estimates; `cash: true` for
   community fees (counts toward "true monthly cash"); `reserve: true` for the
   maintenance reserve.
 - `labels`: every heading and column name **translated into the user's language**
   (keep the Catalan/Spanish tax terms untranslated, per "Language" above). Keep the
-  `{down}`, `{term}`, `{compareTerm}`, `{pct}`, `{cash}`, `{loan}`, `{years}`, `{rate}`,
+  `{down}`, `{term}`, `{pct}`, `{cash}`, `{loan}`, `{years}`, `{rate}`,
   `{list}` placeholders. Set `locale` to
   match (`es-ES`, `ca-ES`, `en-GB`).
 - Cash purchase (ltv = 0): `selectedDown: 100`.
 
-Sanity anchor: €300,000, 2.5%, 20% down → M ≈ €948/mo over 30y, ≈ €1,272 over 20y.
+Sanity anchor: €300,000, 2.9%, 20% down → M ≈ €999/mo over 30y, ≈ €1,319 over 20y.
 
 Prose slots, in this order (the top red flags come first because they can sway the
 decision faster than the numbers; keep that box short): title + assumptions line, top
@@ -621,27 +598,13 @@ Dealbreakers (one per line):
 Work estimate: [level] [+1 bump: E/F/G rating / asbestos pending] → €[range] (est.);
 price + work = €[range] vs €[penalty_start_eur] ([borderline: check] if the range crosses it)
 
-## Headline  (two cards, for the ★ scenario: [ltv]% LTV, [term]y)
+## Headline  (two cards: [100−ltv]% down, [term]y)
 - **Cash to close: €[…]** (≈[…]% of price)
 - **Monthly cost of ownership: €[…]** — of which **≈€[…] is true monthly cash**
   (mortgage + comunidad); the rest is annual bills and the notional reserve, shown
   as a monthly equivalent.
 
-## How much to put down — [term]y mortgage (Table A)
-| Down | Cash to close | Loan | Mortgage /mo | All-in /mo | Total interest |
-|---|---|---|---|---|---|
-| 20% ★ | €[…] | €[…] | €[…] | €[…] | €[…] |
-| 30% … 100% (one row each) | … | … | … | … | … |
-
-## Same, with a [compareTerm]-year mortgage (Table B — differences vs [term]y)
-| Down | Mortgage /mo | All-in /mo | Δ /mo vs [term]y | Δ total interest vs [term]y |
-|---|---|---|---|---|
-| 20% ★ | €[…] | €[…] | −€[…] | +€[…] |
-| 30% … 100% | … | … | … | … |
-*Cash to close is identical to Table A. Each extra 10% down saves interest at about
-the mortgage rate but ties that cash up in the property.*
-
-## 1. Cash needed up front  (★ scenario)
+## 1. Cash needed up front  (at [100−ltv]% down)
 | Item | Amount |
 |---|---|
 | Deposit ([100−ltv]% of price) | €[…] |
@@ -653,7 +616,7 @@ the mortgage rate but ties that cash up in the property.*
 | Recommended buffer | €[…] |
 | **Total cash to close** | **€[…]** |
 
-## 2. Recurring cost of ownership  (★ scenario)
+## 2. Recurring cost of ownership  (at [100−ltv]% down)
 | Item | Billed | Per year | Per month (equiv.) |
 |---|---|---|---|
 | Mortgage (P&I) | Monthly | €[…] | €[…] |
@@ -665,7 +628,7 @@ the mortgage rate but ties that cash up in the property.*
 | **Total** | | **€[…]** | **€[…]** |
 *(Life insurance optional: ~€[…]/yr. Utilities extra, based on your usage.)*
 
-## Rate sensitivity (monthly payment, at the selected down payment)
+## Rate sensitivity (monthly payment, at [100−ltv]% down)
 | Rate \ Term | 20y | 25y | 30y (default) |
 |---|---|---|---|
 | [rate−0.5]% | €[…] | €[…] | €[…] |
