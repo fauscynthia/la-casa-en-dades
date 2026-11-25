@@ -3,7 +3,7 @@
 Comprar un pis costa molt més que el preu de l'anunci: ITP, notaria, registre, gestoria,
 IBI, taxa de residus… i, amb hipoteca, cal tenir en efectiu prop d'**un terç del preu**.
 Aquest sistema, fet amb [Claude](https://claude.ai), fa visibles aquests costos amagats per
-a qualsevol pis de Catalunya, a qualsevol preu. Després t'ajuda a puntuar-lo amb els teus
+a qualsevol pis de Catalunya, a qualsevol preu. Després us ajuda a puntuar-lo amb els vostres
 criteris i a desar-lo en una taula de Notion. No cal saber programar.
 
 Es publica per capítols, un cada setmana, al costat de la sèrie **«La casa, en dades»**.
@@ -14,8 +14,8 @@ Cada capítol afegeix una peça que funciona amb les anteriors.
 > any price. Released one chapter a week alongside a Catalan newsletter series. Chapter 01
 > is a skill that works
 > out everything buying a flat or house really costs in any Catalan town: cash to close,
-> monthly cost, mortgage on 30 vs 20 years, rate sensitivity. No accounts to connect, no coding
-> needed.
+> monthly cost, mortgage on 30 vs 20 years, rate sensitivity. Works on any Claude plan,
+> including the free one. No accounts to connect, no coding needed.
 
 ```mermaid
 flowchart LR
@@ -28,11 +28,11 @@ flowchart LR
 
 | | Capítol | |
 |---|---|---|
-| 00 | **Cada vespre m'arribaven una pila d'alertes de pisos** · el problema, i com és el sistema | 📖 [Recepta 00](https://cyncuriosia.substack.com/p/filtrar-alertes-pisos-ia) |
+| 00 | **Cada vespre m'arriben una pila d'alertes de pisos. Ja no les llegeixo.** · el problema, i com és el sistema | 📖 [Recepta 00](https://cyncuriosia.substack.com/p/filtrar-alertes-pisos-ia) |
 | 01 | **El preu del pis no és el preu del pis** · el cost real de cada pis | ✅ [Recepta 01](https://cyncuriosia.substack.com/p/quant-costa-comprar-un-pis-catalunya) |
-| 02 | Com puntuar un pis · els teus criteris | Properament |
-| 03 | Tots els pisos en un sol lloc · la teva taula de seguiment | Properament |
-| 04 | Ja no cal que les llegeixis · tot plegat, cada vespre | Properament |
+| 02 | Com puntuar un pis · els vostres criteris | Properament |
+| 03 | Tots els pisos en un sol lloc · la vostra taula de seguiment | Properament |
+| 04 | Ja no cal que les llegiu · tot plegat, cada vespre | Properament |
 
 El capítol 00 no té res per instal·lar: explica el problema i ensenya el sistema funcionant.
 
@@ -42,70 +42,81 @@ El capítol 00 no té res per instal·lar: explica el problema i ensenya el sist
 
 **Què fa**
 
-Li dones un preu i un municipi (o enganxes un anunci) i et torna un informe amb **tot el
-que costa comprar**:
+Li doneu un preu i un municipi (o enganxeu un anunci, o uns quants) i us torna un informe
+amb **tot el que costa comprar**:
 
-- l'**efectiu que necessites per tancar**: entrada, ITP, notaria, registre, gestoria… (en un
-  pis de segona mà amb hipoteca: 20% d'entrada + 10% d'ITP + ~2% de despeses ≈ un terç del
-  preu);
-- el **cost mensual** de tenir-lo: hipoteca, IBI, taxa de residus, comunitat, assegurança;
-- amb un 20% d'**entrada** (o la que li diguis), la hipoteca a **30 i a 20 anys** i com canvia
-  la quota si el **tipus d'interès** puja o baixa;
+- l'**efectiu que necessiteu per tancar**: entrada (20%), ITP (10% a Catalunya per a segona
+  mà, sobre el preu o sobre el valor de referència del Cadastre si és més alt), i notaria,
+  registre, gestoria i taxació. En un pis de 300.000 € amb hipoteca, uns **92.400 €**: un
+  terç del preu. A més, recomana un **coixí d'un 2,5%** per a imprevistos;
+- el **cost mensual** de tenir-lo: hipoteca, IBI, taxa de residus, comunitat, assegurança de
+  la llar i una reserva per al manteniment, separant el que surt del compte cada mes dels
+  rebuts anuals i els diners que convé apartar;
+- amb un 20% d'**entrada** (o la que li digueu), la hipoteca a **30 i a 20 anys**, una al
+  costat de l'altra amb els interessos totals, i com canvia la quota si el **tipus
+  d'interès** puja o baixa;
 - una **llista de comprovacions** abans de signar res.
 
-L'informe és un fitxer que obres al navegador.
+L'informe és un fitxer que obriu al navegador.
 
-👉 **[Mira un informe d'exemple](https://fauscynthia.github.io/la-casa-en-dades/example-report.html)**
+👉 **[Mireu un informe d'exemple](https://fauscynthia.github.io/la-casa-en-dades/example-report.html)**
 («289.000 € a Girona», un pis inventat). Inclou la puntuació d'encaix d'una parella
-d'exemple; la teva arriba al capítol 02.
+d'exemple; la vostra arriba al capítol 02.
 
-**Què necessites**
+**Ingredients**
 
-- Un compte de **Claude** (web, escriptori o mòbil). Res més: cap compte per connectar.
+- **Claude**, amb qualsevol pla (també el gratuït), al web, a l'escriptori o al mòbil. Res
+  més: cap compte per connectar.
+- La skill de càlcul de costos, d'aquest repositori. Una *skill* és un paquet d'instruccions
+  que li ensenya a Claude a fer una feina concreta.
+- Un preu i un municipi, o un anunci sencer (o uns quants alhora).
 
-**Instal·lació (5 minuts)**
+**Passos (5 minuts)**
 
-1. Descarrega `catalonia-house-cost.zip` de la
+1. Descarregueu `catalonia-house-cost.zip` de la
    [pàgina de descàrregues](https://github.com/fauscynthia/la-casa-en-dades/releases/latest).
-   **No el descomprimeixis.**
-2. A Claude, ves a **Settings → Capabilities** i comprova que *Code execution and file
-   creation* està activat (les skills ho necessiten).
-3. A la mateixa pàgina, a **Skills → Upload skill**, puja el `.zip`.
-4. Obre un xat nou i escriu, per exemple: **«289.000 € a Girona»**. La skill s'activa sola;
-   no cal esmentar-la.
+   **No el descomprimiu.**
+2. A Claude, aneu a **Configuración → Capacidades** (en anglès, **Settings → Capabilities**)
+   i comproveu que *Crear y editar archivos* (*Create and edit files*) està activat (les
+   skills ho necessiten).
+3. Pugeu la skill: **Plugins → Skills → Añadir → Subir plugin → Subir** (en anglès,
+   **Plugins → Skills → Add → Upload plugin → Upload**), i trieu el `.zip`.
+4. Obriu un xat nou i escriviu, per exemple: **«Quant costa un pis de 300.000 € a Girona?»**,
+   o enganxeu l'enllaç d'un anunci. La skill s'activa sola; no cal esmentar-la.
+5. Obriu l'informe i reviseu tots els números.
 
-**Què pots demanar**
+**Què podeu demanar**
 
 - «Quant costa un pis de 320.000 € a Girona?»
-- Enganxa l'enllaç o el text d'un anunci → l'informe complet.
-- Enganxa **diversos anuncis o preus** alhora (fins a 10) → primer una taula resum, un pis
-  per fila, i després tries de quins vols l'informe complet.
-- «I amb un 30% d'entrada?» (refà l'informe amb l'entrada que diguis)
+- Enganxeu l'enllaç o el text d'un anunci → l'informe complet.
+- Enganxeu **diversos anuncis o preus** alhora (fins a 10) → primer una taula resum, un pis
+  per fila, i després trieu de quins voleu l'informe complet.
+- «I amb un 30% d'entrada?» (refà l'informe amb l'entrada que digueu)
 - «Comprar o llogar? El lloguer seria de 1.100 € al mes.»
 - «Què he de comprovar abans de signar les arres?»
 
-Claude respon en l'idioma en què li escrius (català, castellà o anglès).
+Claude respon en l'idioma en què li escriviu (català, castellà o anglès).
 
 **Límits**
 
-- Calcula costos; no diu si el preu és just ni si et pots permetre la hipoteca amb els teus
-  ingressos.
+- Calcula costos; no diu si el preu és just ni si us podeu permetre la hipoteca amb els
+  vostres ingressos.
 - Els tipus municipals (IBI, taxa de residus) només estan verificats per als municipis de
   la taula de la skill. Per a la resta, Claude els busca a les ordenances fiscals i en cita
-  la font; si no els troba, et dirà que els demanis al venedor (rebut de l'IBI). **Mai
-  s'inventa un tipus.**
-- Si Claude no pot obrir l'enllaç d'un anunci, enganxa'n el text: funciona igual.
+  la font. Si no els troba, ho diu, dona una estimació marcada com a tal i us demana el
+  rebut de l'IBI del venedor per donar-vos el número exacte. **Mai s'inventa un tipus.**
+- Si Claude no pot obrir l'enllaç d'un anunci, enganxeu-ne el text: funciona igual.
 
-> **Avís.** És una eina per planificar, no assessorament financer, fiscal ni legal. Les
-> dades municipals es van verificar el 2026 i poden canviar. Confirma sempre les xifres amb
-> una gestoria, la notaria o el teu banc.
+> **Avís.** És una estimació per planificar, no assessorament financer, fiscal ni legal, i
+> no substitueix la gestoria. Les dades municipals es van verificar el 2026 i poden canviar.
+> Confirmeu sempre les xifres amb una gestoria, la notaria o el vostre banc.
 
 ## Contribuir
 
-Saps el tipus d'IBI o la taxa de residus del teu municipi, amb la font oficial? Mira
+Sabeu el tipus d'IBI o la taxa de residus del vostre municipi, amb la font oficial? Mireu
 [CONTRIBUTING.md](CONTRIBUTING.md). Per construir i provar el projecte: `python3 build.py`
 i `node --test tests/*.test.mjs`.
 
 ## Llicència
 
-[MIT](LICENSE): fes-ne el que vulguis, citant-ne l'origen.
+[MIT](LICENSE): feu-ne el que vulgueu, citant-ne l'origen.
