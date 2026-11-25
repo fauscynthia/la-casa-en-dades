@@ -71,6 +71,21 @@ d'exemple; la vostra arriba al capítol 02.
   que li ensenya a Claude a fer una feina concreta.
 - Un preu i un municipi, o un anunci sencer (o uns quants alhora).
 
+**Abans d'instal·lar-la: comproveu-la vosaltres**
+
+La skill és només text: unes instruccions per a Claude i una plantilla d'informe, sense cap
+programa. No es connecta a cap compte vostre (ni Gmail, ni Notion, ni el banc). L'únic que
+fa és buscar a internet els tipus municipals i obrir els anuncis que li passeu, i us
+deixa l'informe en un fitxer. No cal que us en refieu de paraula: demaneu a Claude que la
+revisi. En un xat normal, pugeu-hi el `.zip` i escriviu:
+
+> «Abans d'instal·lar aquesta skill, llegeix tots els fitxers i explica'm en paraules
+> senzilles què fa, si accedeix a res més del que diu i si hi veus res sospitós.»
+
+Les instruccions són en anglès, però Claude us respondrà en català. Cap revisió no és una
+garantia absoluta, però així no us cal fiar-vos de mi. I feu-ho amb qualsevol skill que
+instal·leu, no només amb aquesta.
+
 **Passos (5 minuts)**
 
 1. Descarregueu `catalonia-house-cost.zip` de la
