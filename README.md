@@ -88,6 +88,9 @@ instal·leu, no només amb aquesta.
 
 **Passos (5 minuts)**
 
+Instal·leu-la des d'un ordinador. Pujar skills des del mòbil encara és complicat. Un cop
+instal·lada, la podeu fer servir també des del mòbil.
+
 1. Descarregueu `catalonia-house-cost.zip` de la
    [pàgina de descàrregues](https://github.com/fauscynthia/la-casa-en-dades/releases/latest).
    **No el descomprimiu.**
