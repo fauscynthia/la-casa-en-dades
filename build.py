@@ -25,7 +25,7 @@ DIST = ROOT / "dist"
 MAX_DESCRIPTION = 1024  # claude.ai rejects longer descriptions; `claude plugin validate` doesn't catch it
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---\n", re.DOTALL)
-# Strings that must never ship in a public zip.
+# Strings that must never ship in a public zip: guards it against personal data from `personal/`.
 PRIVATE_MARKERS = ["Pisos idealista", "collection://", "app.notion.com/p/", "@gmail.com"]
 
 

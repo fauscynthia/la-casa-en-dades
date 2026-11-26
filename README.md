@@ -77,7 +77,7 @@ La skill és només text: unes instruccions per a Claude i una plantilla d'infor
 programa. No es connecta a cap compte vostre (ni Gmail, ni Notion, ni el banc). L'únic que
 fa és buscar a internet els tipus municipals i obrir els anuncis que li passeu, i us
 deixa l'informe en un fitxer. No cal que us en refieu de paraula: demaneu a Claude que la
-revisi. En un xat normal, pugeu-hi el `.zip` i escriviu:
+revisi. Descarregueu el `.zip` (pas 1 de més avall), pugeu-lo a un xat normal i escriviu:
 
 > «Abans d'instal·lar aquesta skill, llegeix tots els fitxers i explica'm en paraules
 > senzilles què fa, si accedeix a res més del que diu i si hi veus res sospitós.»
@@ -95,7 +95,9 @@ instal·leu, no només amb aquesta.
    i comproveu que *Crear y editar archivos* (*Create and edit files*) està activat (les
    skills ho necessiten).
 3. Pugeu la skill: **Plugins → Skills → Añadir → Subir plugin → Subir** (en anglès,
-   **Plugins → Skills → Add → Upload plugin → Upload**), i trieu el `.zip`.
+   **Plugins → Skills → Add → Upload plugin → Upload**), i trieu el `.zip`. Instal·leu-la
+   pujant el `.zip` sencer: no deixeu que Claude la recreï a partir del text, perquè li
+   faltarien la plantilla i el perfil.
 4. Obriu un xat nou i escriviu, per exemple: **«Quant costa un pis de 300.000 € a Girona?»**,
    o enganxeu l'enllaç d'un anunci. La skill s'activa sola; no cal esmentar-la.
 5. Obriu l'informe i reviseu tots els números.

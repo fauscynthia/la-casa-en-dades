@@ -17,6 +17,9 @@ description: >
   language.
 ---
 
+> This skill is three files (`SKILL.md`, `report-template.html`, `scoring-profile.md`).
+> Install it only by uploading the whole zip. Do not recreate it from this file alone.
+
 # Catalonia house-cost breakdown
 
 Turn a purchase price into two clear answers: **how much cash is needed up front**,
@@ -114,7 +117,7 @@ label it `(est.)` or `(assumed)`.
 ### Several listings at once (batch mode)
 
 Only when the **user pastes two or more prices or listings into the chat** in one message.
-**Never** when another skill runs this one on a single listing (e.g. the alerts digest):
+**Never** when another skill runs this one on a single listing (e.g. the alerts digest, a later chapter; not part of this package):
 that is always a default run with the full report, whatever else is in the conversation.
 
 1. Cap at **10**. If there are more, take the first 10 and say how many were left out.
@@ -505,8 +508,8 @@ file** (same headings and keys, comments in the user's language), with
 - If this skill's folder is readable (e.g. under `/mnt/skills/`), copy the whole folder
   to a temp directory, replace `scoring-profile.md`, and zip it so the zip contains the
   folder `catalonia-house-cost/` (not loose files). Present `catalonia-house-cost.zip`
-  and say: delete the old skill in Settings → Capabilities → Skills, upload this one,
-  and start a new chat.
+  and say: remove the old skill and upload this zip from the Skills section of Claude's
+  settings, then start a new chat.
 - Otherwise present the `scoring-profile.md` file and explain: replace the file of the
   same name inside the skill's folder, re-zip the folder, and upload it again.
 
