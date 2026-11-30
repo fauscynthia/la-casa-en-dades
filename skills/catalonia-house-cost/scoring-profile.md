@@ -13,7 +13,7 @@ min_bedrooms: 2
 min_bathrooms: 1
 price_cap_eur: 340000         # asking price above this → OUT
 outdoor: balcony or terrace of any size; not stated → "check", not OUT
-exclude: ocupada, nuda propiedad, tenant in place, VPO, protección oficial, HPO
+exclude: ocupada, nuda propiedad, tenant in place
 
 ## Check lines (shown under dealbreakers, never scored, never OUT)
 living_space: stated salón/menjador m², or "cocina abierta" / "cuina oberta" / similar;

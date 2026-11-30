@@ -345,7 +345,7 @@ It's a checklist, not a calculation — no numbers to assume.
 **If the user pasted a listing (or described the property), list the red flags**: a
 short list built from what the listing actually says or omits — e.g. no lift (esp. upper
 floors), old building (→ ITE), community fee not stated, mentions of *ocupada* /
-*inquilino* / *nuda propiedad* / *VPO* / *protección oficial*, no cèdula or energy
+*inquilino* / *nuda propiedad*, anything in the profile's `exclude` list, no cèdula or energy
 rating mentioned, energy rating E/F/G, asbestos (*amianto*/*uralita*) certificate
 pending or asbestos mentioned, m² that look inconsistent. Cite the listing wording. If nothing stands
 out, say "none spotted in the listing text" — never invent flags. Rank them by how
@@ -499,7 +499,8 @@ answer the user can just accept), not one question at a time:
    them for confirmation**.
 5. Which centre they want to walk to (their own town's, or a specific place), and whether
    distance to an airport or a big city matters (which ones).
-6. Exclusions (default: occupied, bare ownership, tenant in place, VPO/HPO).
+6. Exclusions (default: occupied, bare ownership, tenant in place). Do not add VPO/HPO
+   by default: many buyers are looking for exactly that. Add it only if the user asks.
 
 Then write a complete new `scoring-profile.md` in **exactly the structure of the current
 file** (same headings and keys, comments in the user's language), with
