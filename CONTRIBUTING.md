@@ -12,17 +12,13 @@ The skill's accuracy depends on the **Municipal data table** in
 1. Find the current-year *Ordenances Fiscals*. See
    [docs/verifying-municipal-data.md](docs/verifying-municipal-data.md) for where to look
    and the traps (wrong-town PDFs are common).
-2. Open an issue or pull request with: municipality, comarca, urban IBI rate, domestic
-   waste tax, a link to the official source, and the year on the document.
+2. Open an issue with: municipality, comarca, urban IBI rate, domestic waste tax, a link
+   to the official source, and the year on the document.
 3. **No source, no number.** Leave `—` rather than an estimate. Mark anything approximate
    `(est.)` and say why in the Notes column.
 
-## Changing the skills
+## Pull requests
 
-- `python3 build.py --check` must pass (it checks names, the 1024-character description
-  limit and that no private data ships). CI runs it on every push.
-- `node --test tests/*.test.mjs` tests the report maths. Don't edit the `calc` or `render`
-  scripts in `report-template.html` without adding a test.
-- Keep the cost logic neutral: the skill doesn't judge whether a price is fair, and the fit
-  score stays a separate, clearly labelled section.
-- Personal values belong in `scoring-profile.md`, never in `SKILL.md`.
+Pull requests aren't merged here. This repository is published from a separate working
+copy, so a merged change would be overwritten by the next chapter. Open an issue instead
+(bug, wrong number, unclear step) and I'll add the change with its source.
