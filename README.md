@@ -11,9 +11,8 @@ Cada capítol afegeix una peça que funciona amb les anteriors.
 
 > **In English.** A Claude-based toolkit that makes the hidden costs of buying a home in
 > Catalonia visible (purchase tax, notary, IBI, the ~1/3 of the price needed in cash), at
-> any price. Released one chapter a week alongside a Catalan newsletter series. Chapter 01
-> is a skill that works
-> out everything buying a flat or house really costs in any Catalan town: cash to close,
+> any price. Released one chapter a week alongside a Catalan newsletter series. Chapter 01 is a skill
+> that works out everything buying a flat or house really costs in any Catalan town: cash to close,
 > monthly cost, mortgage on 30 vs 20 years, rate sensitivity. Works on any Claude plan,
 > including the free one. No accounts to connect, no coding needed.
 
@@ -45,10 +44,11 @@ El capítol 00 no té res per instal·lar: explica el problema i ensenya el sist
 Li doneu un preu i un municipi (o enganxeu un anunci, o uns quants) i us torna un informe
 amb **tot el que costa comprar**:
 
-- l'**efectiu que necessiteu per tancar**: entrada (20%), ITP (10% a Catalunya per a segona
-  mà, sobre el preu o sobre el valor de referència del Cadastre si és més alt), i notaria,
+- l'**efectiu que necessiteu per tancar**: entrada (20%), ITP (a Catalunya, per a segona mà,
+  un 10% fins a 600.000 € i més per trams a partir d'aquí, sobre el preu o sobre el valor
+  de referència del Cadastre si és més alt), i notaria,
   registre, gestoria i taxació. En un pis de 300.000 € amb hipoteca, uns **92.400 €**: un
-  terç del preu. A més, recomana un **coixí d'un 2,5%** per a imprevistos;
+  terç del preu. A més, recomana un **coixí d'un 2–3%** per a imprevistos;
 - el **cost mensual** de tenir-lo: hipoteca, IBI, taxa de residus, comunitat, assegurança de
   la llar i una reserva per al manteniment, separant el que surt del compte cada mes dels
   rebuts anuals i els diners que convé apartar;
@@ -100,7 +100,7 @@ instal·lada, la podeu fer servir també des del mòbil.
 3. Pugeu la skill: **Plugins → Skills → Añadir → Subir plugin → Subir** (en anglès,
    **Plugins → Skills → Add → Upload plugin → Upload**), i trieu el `.zip`. Instal·leu-la
    pujant el `.zip` sencer: no deixeu que Claude la recreï a partir del text, perquè li
-   faltarien la plantilla i el perfil.
+   faltarien la plantilla de l'informe i el perfil de criteris.
 4. Obriu un xat nou i escriviu, per exemple: **«Quant costa un pis de 300.000 € a Girona?»**,
    o enganxeu l'enllaç d'un anunci. La skill s'activa sola; no cal esmentar-la.
 5. Obriu l'informe i reviseu tots els números.
