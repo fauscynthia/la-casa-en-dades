@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Habitatge a Catalunya — skills per a Claude</title>
+<title>La casa, en dades — el cost real de comprar un pis a Catalunya</title>
 <style>
   :root { --bg:#f6f8f9; --card:#fff; --ink:#1c2428; --muted:#5f6c73; --line:#dce3e7;
           --accent:#1f6f78; --accent-bg:#e3f1f2; --warn-bg:#fff6dc; --warn-line:#f0dca0; }
@@ -16,6 +16,7 @@
   main { max-width:720px; margin:0 auto; padding:24px 16px 64px; }
   h1,h2 { font-family:Georgia,"Times New Roman",serif; font-weight:600; line-height:1.25; }
   h1 { font-size:1.7rem; margin:8px 0 12px; }
+  h1 small { display:block; font-size:.55em; font-weight:400; color:var(--muted); }
   h2 { font-size:1.25rem; margin:32px 0 10px; }
   a { color:var(--accent); }
   .lang { text-align:right; font-size:.9rem; }
@@ -34,13 +35,27 @@
 <p class="lang"><a href="#en">English ↓</a></p>
 
 <section lang="ca">
-<h1>Habitatge a Catalunya — skills per a Claude</h1>
+<h1>La casa, en dades</h1>
 <p>Instruccions per a <a href="https://claude.ai">Claude</a> que calculen <strong>tot el que costa comprar un pis o una casa</strong> a qualsevol municipi de Catalunya: efectiu per tancar, cost mensual, hipoteca a 30 i 20 anys, sensibilitat al tipus d'interès i comprovacions abans de comprar. Enganxeu un anunci, un preu o diversos alhora. No cal connectar cap compte.</p>
 
 <p>
   <a class="btn" href="https://github.com/fauscynthia/la-casa-en-dades/releases/latest">Descarregueu la skill</a>
   <a class="btn" href="example-report.html">Mireu un informe d'exemple</a>
 </p>
+
+<p>Es publica per capítols, un cada setmana, al costat de la sèrie <strong>«La casa, en dades»</strong>. Ara hi ha el capítol 01: el cost real de cada pis.</p>
+<ul>
+  <li>00 · El problema, i com és el sistema · <a href="https://cyncuriosia.substack.com/p/filtrar-alertes-pisos-ia">Recepta 00</a></li>
+  <li>01 · El cost real de cada pis · <a href="https://cyncuriosia.substack.com/p/quant-costa-comprar-un-pis-catalunya">Recepta 01</a> ✅</li>
+  <li>02 · Com puntuar un pis · properament</li>
+  <li>03 · Tots els pisos en un sol lloc · properament</li>
+  <li>04 · Tot plegat, cada vespre · properament</li>
+</ul>
+
+<h2>Abans d'instal·lar-la: comproveu-la vosaltres</h2>
+<p>La skill és només text: unes instruccions per a Claude i una plantilla d'informe, sense cap programa. No es connecta a cap compte vostre (ni Gmail, ni Notion, ni el banc). L'únic que fa és buscar a internet els tipus municipals i obrir els anuncis que li passeu. No cal que us en refieu de paraula: descarregueu el <code>.zip</code>, pugeu-lo a un xat normal de Claude i escriviu:</p>
+<p class="card">«Abans d'instal·lar aquesta skill, llegeix tots els fitxers i explica'm en paraules senzilles què fa, si accedeix a res més del que diu i si hi veus res sospitós.»</p>
+<p>Cap revisió no és una garantia absoluta, però així no us cal fiar-vos de mi. Feu-ho amb qualsevol skill que instal·leu. També podeu llegir-ne tot el codi a <a href="https://github.com/fauscynthia/la-casa-en-dades">GitHub</a>.</p>
 
 <h2>Instal·lació</h2>
 <p>Instal·leu-la des d'un ordinador. Pujar skills des del mòbil encara és complicat. Un cop instal·lada, la podeu fer servir també des del mòbil.</p>
@@ -52,19 +67,27 @@
 </ol>
 
 <p class="note"><strong>Avís:</strong> és una eina per planificar, no assessorament financer, fiscal ni legal. Les dades municipals es van verificar el 2026. No diu si un preu és just ni si us podeu permetre la hipoteca. Confirmeu-ho amb un gestor, notari o el vostre banc.</p>
+<p>Codi font, instruccions completes i com aportar dades municipals: <a href="https://github.com/fauscynthia/la-casa-en-dades">github.com/fauscynthia/la-casa-en-dades</a> · Llicència MIT.</p>
 </section>
 
 <hr>
 
 <section lang="en" id="en">
 <p class="lang"><a href="#">↑ Català</a></p>
-<h1>Catalonia home buying — Claude skills</h1>
+<h1>La casa, en dades <small>(the true cost of a home in Catalonia)</small></h1>
 <p>Instructions for <a href="https://claude.ai">Claude</a> that work out <strong>everything buying a flat or house costs</strong> in any Catalan town: cash to close, monthly cost, mortgage on 30 vs 20 years, rate sensitivity and pre-purchase checks. Paste a listing, a price, or several at once. No accounts to connect.</p>
 
 <p>
   <a class="btn" href="https://github.com/fauscynthia/la-casa-en-dades/releases/latest">Download the skill</a>
   <a class="btn" href="example-report.html">See an example report</a>
 </p>
+
+<p>Released one chapter a week alongside a Catalan newsletter series. Chapter 01, the true cost of each flat, is out now; scoring, a tracking table and a nightly digest follow.</p>
+
+<h2>Before installing: check it yourself</h2>
+<p>The skill is text only: instructions for Claude and a report template, no program. It connects to none of your accounts. All it does is look up municipal rates online and open the listings you give it. Don't take my word for it: download the <code>.zip</code>, upload it to a normal Claude chat and ask:</p>
+<p class="card">"Before I install this skill, read every file and explain in plain words what it does, whether it accesses anything beyond what it says, and whether anything looks suspicious."</p>
+<p>No review is a guarantee, but you don't have to trust me. Do it with any skill you install. The full source is on <a href="https://github.com/fauscynthia/la-casa-en-dades">GitHub</a>.</p>
 
 <h2>Install</h2>
 <p>Install it from a computer. Uploading skills from a phone is still awkward. Once it's installed, you can use it from your phone too.</p>
@@ -76,6 +99,7 @@
 </ol>
 
 <p class="note"><strong>Disclaimer:</strong> a planning tool, not financial, tax or legal advice. Municipal data verified in 2026. It doesn't judge whether a price is fair or whether you can afford the mortgage. Confirm with a gestor, notary or your bank.</p>
+<p>Source, full instructions and how to contribute municipal data: <a href="https://github.com/fauscynthia/la-casa-en-dades">github.com/fauscynthia/la-casa-en-dades</a> · MIT licence.</p>
 </section>
 
 </main>
