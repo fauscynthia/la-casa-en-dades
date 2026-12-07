@@ -32,7 +32,9 @@ table below, or from a live search when a town isn't in it yet.
 ## Language
 
 Reply in the same language the user wrote in (English, Spanish or Catalan). If it's
-ambiguous (e.g. they only paste a price and a town name), default to Catalan. Whichever
+ambiguous (e.g. they only paste a price and a town name), default to Catalan. Pasted
+listing text doesn't count: portals write in Spanish, so go by the user's own words, and
+if there are none, default to Catalan. Whichever
 language you write in, keep the Catalan/Spanish legal and tax terms in their standard
 form — **ITP, IBI, taxa de residus, valor catastral, cèdula d'habitabilitat, nota
 simple, derrama, arres** — since those are the terms a gestor, notary or town hall will
@@ -507,12 +509,18 @@ file** (same headings and keys, comments in the user's language), with
 `profile_status: personal` and today's date in the change log. Deliver it:
 
 - If this skill's folder is readable (e.g. under `/mnt/skills/`), copy the whole folder
-  to a temp directory, replace `scoring-profile.md`, and zip it so the zip contains the
-  folder `catalonia-house-cost/` (not loose files). Present `catalonia-house-cost.zip`
-  and say: remove the old skill and upload this zip from the Skills section of Claude's
-  settings, then start a new chat.
+  to a temp directory, keeping its name (the `name` in the frontmatter) and every file.
+  Replace only `scoring-profile.md`, and zip it so the archive contains that folder (not
+  loose files). Before presenting it, list the archive and check that `SKILL.md`,
+  `report-template.html` and `scoring-profile.md` are all inside.
+  Present the archive twice, same content: `<folder name>.skill` and `<folder name>.zip`.
+  Say: in the Skills section of Claude's settings, open this skill, choose **Upload new version** («Subir nueva versión» in Spanish; give the
+  label in the user's language) and upload the `.skill`; if that option isn't there, remove the old skill and upload the
+  `.zip`. Then start a new chat. Never suggest replacing with `SKILL.md` alone.
 - Otherwise present the `scoring-profile.md` file and explain: replace the file of the
   same name inside the skill's folder, re-zip the folder, and upload it again.
+- Either way, also present `scoring-profile.md` on its own and say to keep it: installing a
+  newer version of the skill resets the criteria to the example.
 
 Never change anything else in the skill during setup.
 

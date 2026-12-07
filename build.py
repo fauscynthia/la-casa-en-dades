@@ -3,7 +3,7 @@
 
   python3 build.py --check      validate only (what CI runs)
   python3 build.py              validate + write dist/<skill>.zip (public versions), plus a
-                                .skill copy of each for claude.ai's "Replace skill" dialog
+                                .skill copy of each for claude.ai's "Upload new version" dialog
   python3 build.py --personal   also write dist/personal/<skill>.zip with the files in
                                 personal/<skill>/ swapped in; if personal/copy-to.txt names a
                                 folder, copy them there too
@@ -89,7 +89,7 @@ def write_zip(folder: Path, out: Path, overlays: list[Path] = ()) -> None:
         for rel, src in sorted(files.items()):
             zf.write(src, Path(folder.name) / rel)
     print(f"  wrote {out.relative_to(ROOT)}")
-    # claude.ai's "Replace skill" dialog takes .skill (same zip, other extension), not .zip.
+    # claude.ai's "Upload new version" dialog takes .skill (same zip, other extension), not .zip.
     skill = out.with_suffix(".skill")
     shutil.copy2(out, skill)
     print(f"  wrote {skill.relative_to(ROOT)}")

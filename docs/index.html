@@ -4,89 +4,188 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La casa, en dades — el cost real de comprar un pis a Catalunya</title>
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root { --bg:#f6f8f9; --card:#fff; --ink:#1c2428; --muted:#5f6c73; --line:#dce3e7;
-          --accent:#1f6f78; --accent-bg:#e3f1f2; --warn-bg:#fff6dc; --warn-line:#f0dca0; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#14191c; --card:#1d2428; --ink:#e8eef0; --muted:#98a6ad; --line:#2f3a40;
-            --accent:#5fc0c9; --accent-bg:#1f3438; --warn-bg:#332b17; --warn-line:#5a4a20; } }
+  @font-face { font-family:"Bricolage Grotesque"; font-style:normal; font-weight:200 800; font-display:swap;
+               src:url(fonts/bricolage-grotesque-latin.woff2) format("woff2"); }
+  @font-face { font-family:Figtree; font-style:normal; font-weight:300 900; font-display:swap;
+               src:url(fonts/figtree-latin.woff2) format("woff2"); }
+  @font-face { font-family:Figtree; font-style:italic; font-weight:300 900; font-display:swap;
+               src:url(fonts/figtree-italic-latin.woff2) format("woff2"); }
+  :root {
+    --paper:#F8D9C0; --paper-soft:#FCF1E8; --ink:#2A2433; --ink-muted:#5C4E5E;
+    --earth:#B5562A; --earth-ink:#9A4520; --lilac:#7A57C9; --lilac-ink:#5B3FA0;
+    --dusk:#34446A; --moss:#46592A; --hills:#A29EAE; --on-earth:#FBEFE4;
+    --font-display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --font-body:Figtree, ui-sans-serif, system-ui, sans-serif;
+    --space-line:9px; --space-item:16px; --space-block:44px; --space-page:96px;
+    --radius-line:4px; --radius-card:10px;
+    --column:44rem;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink);
-         font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
-  main { max-width:720px; margin:0 auto; padding:24px 16px 64px; }
-  h1,h2 { font-family:Georgia,"Times New Roman",serif; font-weight:600; line-height:1.25; }
-  h1 { font-size:1.7rem; margin:8px 0 12px; }
-  h1 small { display:block; font-size:.55em; font-weight:400; color:var(--muted); }
-  h2 { font-size:1.25rem; margin:32px 0 10px; }
-  a { color:var(--accent); }
-  .lang { text-align:right; font-size:.9rem; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:14px 0; }
-  .btn { display:inline-block; background:var(--accent); color:var(--card); text-decoration:none;
-         padding:10px 16px; border-radius:8px; font-weight:600; margin:4px 8px 4px 0; }
-  .note { background:var(--warn-bg); border:1px solid var(--warn-line); border-radius:8px; padding:10px 14px; font-size:.92rem; }
-  code { background:var(--accent-bg); padding:1px 6px; border-radius:4px; font-size:.92em; }
-  ol li, ul li { margin-bottom:6px; }
-  hr { border:none; border-top:2px solid var(--line); margin:48px 0; }
+  body { margin:0; background:var(--paper-soft); color:var(--ink);
+         font:400 1.0625rem/1.55 var(--font-body); }
+  a { color:var(--dusk); text-decoration-thickness:1.5px; text-underline-offset:3px; }
+  a:hover { text-decoration-color:var(--earth); }
+  strong { font-weight:600; }
+  .wrap { max-width:var(--column); margin:0 auto; padding:0 24px; }
+
+  /* Header: paper ground, title with double underline, horizon in the right corner */
+  .hero { position:relative; overflow:hidden; background:var(--paper);
+          padding:40px 0 calc(var(--space-block) + 90px); }
+  .hero .wrap { position:relative; z-index:1; }
+  .lang { margin:0 0 28px; text-align:right; font-size:.9375rem; font-weight:600; }
+  .label { margin:0 0 12px; color:var(--earth-ink); font-size:.9375rem; font-weight:600; line-height:1.2; }
+  h1 { margin:0; font-family:var(--font-display); font-weight:800; line-height:.98;
+       font-size:clamp(2.25rem, 5vw, 3.5rem); letter-spacing:-.01em; }
+  .double-underline { position:relative; display:block; width:60%; max-width:22rem;
+                      height:calc(5px * 2 + var(--space-line)); margin:14px 0 24px; }
+  .double-underline::before, .double-underline::after { content:""; position:absolute; height:5px; border-radius:var(--radius-line); }
+  .double-underline::before { top:0; left:0; right:0; background:var(--lilac); }
+  .double-underline::after  { bottom:0; left:10px; right:0; background:var(--earth); }
+  .subtitle { margin:0 0 20px; font-size:1.25rem; line-height:1.35; color:var(--ink-muted); }
+  .hero p { max-width:36rem; }
+  .hero p.lang { max-width:none; }
+  .horizon { position:absolute; right:0; bottom:0; width:min(52%, 440px); height:auto; pointer-events:none; }
+
+  .btn { display:inline-block; margin:6px 10px 6px 0; padding:11px 18px; border-radius:var(--radius-card);
+         background:var(--earth-ink); color:var(--on-earth); font-weight:600; text-decoration:none; }
+  .btn:hover { background:var(--ink); }
+  .btn.secondary { background:transparent; color:var(--ink); box-shadow:inset 0 0 0 2px var(--ink); }
+  .btn.secondary:hover { background:var(--ink); color:var(--paper-soft); }
+
+  main.wrap { padding-top:var(--space-block); padding-bottom:var(--space-block); }
+  main p, main li { max-width:68ch; }
+
+  /* Section headings: earth, single pen-stroke underline as wide as the words */
+  h2 { display:inline-block; margin:var(--space-block) 0 14px; font-family:var(--font-display);
+       font-weight:600; font-size:1.75rem; line-height:1.05; color:var(--earth); }
+  h2::after { content:""; display:block; height:4px; margin-top:6px; background:var(--earth); border-radius:var(--radius-line); }
+
+  /* Steps: lilac discs, dusk text */
+  ol { list-style:none; counter-reset:step; margin:18px 0; padding:0; }
+  ol > li { counter-increment:step; position:relative; padding-left:48px; margin-bottom:var(--space-item); color:var(--dusk); }
+  ol > li::before { content:counter(step); position:absolute; left:0; top:-1px; width:32px; height:32px; border-radius:50%;
+                    background:var(--lilac); color:var(--paper-soft); font:800 1rem/32px var(--font-display); text-align:center; }
+
+  /* Chapter list: filled disc = out, hollow = coming */
+  ul.chapters { list-style:none; margin:18px 0; padding:0; }
+  ul.chapters li { position:relative; padding-left:28px; margin-bottom:10px; color:var(--dusk); }
+  ul.chapters li::before { content:""; position:absolute; left:2px; top:.5em; width:12px; height:12px; border-radius:50%;
+                           box-shadow:inset 0 0 0 2px var(--lilac); }
+  ul.chapters li.out::before { background:var(--lilac); }
+  ul.chapters li:not(.out) { color:var(--ink-muted); }
+
+  .card { background:var(--paper); border-radius:var(--radius-card); padding:20px 24px; margin:24px 0; }
+  .card h2 { margin-top:4px; }
+  .prompt { background:var(--paper); border-radius:var(--radius-card); padding:16px 20px; margin:18px 0;
+            font-size:1.125rem; line-height:1.45; }
+  code { background:var(--paper); color:var(--ink); padding:1px 6px; border-radius:var(--radius-line); font-size:.9em; }
+  .card code { background:var(--paper-soft); }
+  .note { margin-top:var(--space-block); padding-top:16px; font-size:.9375rem; color:var(--ink-muted);
+          background:linear-gradient(var(--earth), var(--earth)) top left / 56px 4px no-repeat; }
+
+  footer { background:var(--earth-ink); color:var(--on-earth); padding:32px 0 40px; font-size:.9375rem; line-height:1.4; }
+  footer .name { margin:0 0 6px; font-family:var(--font-display); font-weight:800; font-size:1.75rem; line-height:1; }
+  footer p { margin:0 0 6px; }
+  footer a { color:var(--on-earth); }
+
+  @media (min-width:900px) {
+    .hero { padding-top:56px; padding-bottom:calc(var(--space-block) + 60px); }
+    .horizon { width:min(48%, 620px); }
+    .hero p { max-width:30rem; }
+  }
 </style>
 </head>
 <body>
-<main>
 
+<div lang="ca">
+<header class="hero">
+<div class="wrap">
 <p class="lang"><a href="#en">English ↓</a></p>
-
-<section lang="ca">
+<p class="label">Recepta 02 · La casa, en dades</p>
 <h1>La casa, en dades</h1>
-<p>Instruccions per a <a href="https://claude.ai">Claude</a> que calculen <strong>tot el que costa comprar un pis o una casa</strong> a qualsevol municipi de Catalunya: efectiu per tancar, cost mensual, hipoteca a 30 i 20 anys, sensibilitat al tipus d'interès i comprovacions abans de comprar. Enganxeu un anunci, un preu o diversos alhora. No cal connectar cap compte.</p>
-
+<span class="double-underline" aria-hidden="true"></span>
+<p>Instruccions per a <a href="https://claude.ai">Claude</a> que calculen <strong>tot el que costa comprar un pis o una casa</strong> a qualsevol municipi de Catalunya: efectiu per tancar, cost mensual, hipoteca a 30 i 20 anys, sensibilitat al tipus d'interès i comprovacions abans de comprar. Enganxa un anunci, un preu o diversos alhora. No cal connectar cap compte.</p>
 <p>
-  <a class="btn" href="https://github.com/fauscynthia/la-casa-en-dades/releases/latest">Descarregueu la skill</a>
-  <a class="btn" href="example-report.html">Mireu un informe d'exemple</a>
+  <a class="btn" href="https://github.com/fauscynthia/la-casa-en-dades/releases/latest">Descarrega la skill</a>
+  <a class="btn secondary" href="example-report.html">Mira un informe d'exemple</a>
 </p>
+</div>
+<svg class="horizon" viewBox="0 0 440 180" aria-hidden="true" focusable="false">
+  <circle cx="318" cy="74" r="34" fill="#7A57C9"/>
+  <path d="M40 180 C 120 120, 200 96, 270 112 S 390 92, 460 70 V 200 H 40 Z" fill="#A29EAE"/>
+  <rect x="72" y="150" width="400" height="60" rx="4" fill="#B5562A"/>
+</svg>
+</header>
 
-<p>Es publica per capítols, un cada setmana, al costat de la sèrie <strong>«La casa, en dades»</strong>. Ara hi ha el capítol 01: el cost real de cada pis.</p>
-<ul>
-  <li>00 · El problema, i com és el sistema · <a href="https://cyncuriosia.substack.com/p/filtrar-alertes-pisos-ia">Recepta 00</a></li>
-  <li>01 · El cost real de cada pis · <a href="https://cyncuriosia.substack.com/p/quant-costa-comprar-un-pis-catalunya">Recepta 01</a> ✅</li>
-  <li>02 · Com puntuar un pis · properament</li>
+<main class="wrap">
+<p>Es publica per capítols, un cada setmana, al costat de la sèrie <strong>«La casa, en dades»</strong>. Ara hi ha els capítols 01 i 02: el cost real de cada pis i la teva puntuació d'encaix.</p>
+<ul class="chapters">
+  <li class="out">00 · El problema, i com és el sistema · <a href="https://cyncuriosia.substack.com/p/filtrar-alertes-pisos-ia">Recepta 00</a></li>
+  <li class="out">01 · El cost real de cada pis · <a href="https://cyncuriosia.substack.com/p/quant-costa-comprar-un-pis-catalunya">Recepta 01</a></li>
+  <li class="out">02 · Com puntuar un pis · <a href="https://cyncuriosia.substack.com/p/com-puntuar-un-pis-ia">Recepta 02</a></li>
   <li>03 · Tots els pisos en un sol lloc · properament</li>
   <li>04 · Tot plegat, cada vespre · properament</li>
 </ul>
 
-<h2>Abans d'instal·lar-la: comproveu-la vosaltres</h2>
-<p>La skill és només text: unes instruccions per a Claude i una plantilla d'informe, sense cap programa. No es connecta a cap compte vostre (ni Gmail, ni Notion, ni el banc). L'únic que fa és buscar a internet els tipus municipals i obrir els anuncis que li passeu. No cal que us en refieu de paraula: descarregueu el <code>.zip</code>, pugeu-lo a un xat normal de Claude i escriviu:</p>
-<p class="card">«Abans d'instal·lar aquesta skill, llegeix tots els fitxers i explica'm en paraules senzilles què fa, si accedeix a res més del que diu i si hi veus res sospitós.»</p>
-<p>Cap revisió no és una garantia absoluta, però així no us cal fiar-vos de mi. Feu-ho amb qualsevol skill que instal·leu. També podeu llegir-ne tot el codi a <a href="https://github.com/fauscynthia/la-casa-en-dades">GitHub</a>.</p>
+<h2>Abans d'instal·lar-la: comprova-la tu</h2>
+<p>La skill és només text: unes instruccions per a Claude i una plantilla d'informe, sense cap programa. No es connecta a cap compte teu (ni Gmail, ni Notion, ni el banc). L'únic que fa és buscar a internet els tipus municipals i obrir els anuncis que li passes. No cal que te'n refiïs de paraula: descarrega el <code>.zip</code>, puja'l a un xat normal de Claude i escriu:</p>
+<p class="prompt">«Abans d'instal·lar aquesta skill, llegeix tots els fitxers i explica'm en paraules senzilles què fa, si accedeix a res més del que diu i si hi veus res sospitós.»</p>
+<p>Cap revisió no és una garantia absoluta, però així no et cal fiar-te de mi. Fes-ho amb qualsevol skill que instal·lis. També en pots llegir tot el codi a <a href="https://github.com/fauscynthia/la-casa-en-dades">GitHub</a>.</p>
 
 <h2>Instal·lació</h2>
-<p>Instal·leu-la des d'un ordinador. Pujar skills des del mòbil encara és complicat. Un cop instal·lada, la podeu fer servir també des del mòbil.</p>
+<p>Instal·la-la des d'un ordinador. Pujar skills des del mòbil encara és complicat. Un cop instal·lada, la pots fer servir també des del mòbil.</p>
 <ol>
-  <li>Descarregueu <code>catalonia-house-cost.zip</code>. <strong>No el descomprimiu.</strong></li>
-  <li>A Claude, aneu a <strong>Configuración → Capacidades</strong> (<strong>Settings → Capabilities</strong>) i comproveu que <em>Crear y editar archivos</em> (<em>Create and edit files</em>) està activat.</li>
-  <li>Pugeu la skill: <strong>Plugins → Skills → Añadir → Subir plugin → Subir</strong> (<strong>Plugins → Skills → Add → Upload plugin → Upload</strong>) i trieu el <code>.zip</code>. Pugeu el <code>.zip</code> sencer: no deixeu que Claude la recreï a partir del text.</li>
-  <li>Obriu un xat nou i escriviu, per exemple, <strong>«Quant costa un pis de 300.000 € a Girona?»</strong>. La skill s'activa sola.</li>
+  <li>Descarrega <code>catalonia-house-cost.zip</code>. <strong>No el descomprimeixis.</strong></li>
+  <li>A Claude, ves a <strong>Configuración → Capacidades</strong> (<strong>Settings → Capabilities</strong>) i comprova que <em>Crear y editar archivos</em> (<em>Create and edit files</em>) està activat.</li>
+  <li>Puja la skill: <strong>Plugins → Skills → Añadir → Subir plugin → Subir</strong> (<strong>Plugins → Skills → Add → Upload plugin → Upload</strong>) i tria el <code>.zip</code>. Puja el <code>.zip</code> sencer: no deixis que Claude la recreï a partir del text.</li>
+  <li>Obre un xat nou i escriu, per exemple, <strong>«Quant costa un pis de 300.000 € a Girona?»</strong>. La skill s'activa sola.</li>
 </ol>
 
-<p class="note"><strong>Avís:</strong> és una eina per planificar, no assessorament financer, fiscal ni legal. Les dades municipals es van verificar el 2026. No diu si un preu és just ni si us podeu permetre la hipoteca. Confirmeu-ho amb un gestor, notari o el vostre banc.</p>
+<div class="card">
+<h2>Nou · Puntua cada pis amb els teus criteris</h2>
+<p>La mateixa skill et dona una <strong>puntuació d'encaix de 0 a 100</strong> per a cada anunci que enganxis, amb els teus criteris: imprescindibles, el que més t'importa i el teu pressupost. No diu si el preu és just. Explicat a la <a href="https://cyncuriosia.substack.com/p/com-puntuar-un-pis-ia">Recepta 02</a>.</p>
+<ol>
+  <li>Si ja tenies la skill, actualitza-la: descarrega <code>catalonia-house-cost.skill</code> i, a <strong>Plugins → Skills</strong>, obre la skill i tria <strong>Subir nueva versión</strong> (<strong>Upload new version</strong>). Si no hi veus l'opció, esborra-la i puja el <code>.zip</code>.</li>
+  <li>En un xat nou, escriu <strong>«configura els meus criteris»</strong> i respon les preguntes.</li>
+  <li>Puja el <code>.skill</code> que et torna Claude de la mateixa manera, i <strong>desa't el <code>scoring-profile.md</code></strong>: si instal·les una versió nova de la skill, els criteris tornen a ser els d'exemple.</li>
+</ol>
+</div>
+
+<p class="note"><strong>Avís:</strong> és una eina per planificar, no assessorament financer, fiscal ni legal. Les dades municipals es van verificar el 2026. No diu si un preu és just ni si et pots permetre la hipoteca. Confirma-ho amb un gestor, notari o el teu banc.</p>
 <p>Codi font, instruccions completes i com aportar dades municipals: <a href="https://github.com/fauscynthia/la-casa-en-dades">github.com/fauscynthia/la-casa-en-dades</a> · Llicència MIT.</p>
-</section>
+</main>
+</div>
 
-<hr>
-
-<section lang="en" id="en">
+<div lang="en" id="en">
+<header class="hero">
+<div class="wrap">
 <p class="lang"><a href="#">↑ Català</a></p>
-<h1>La casa, en dades <small>(the true cost of a home in Catalonia)</small></h1>
+<p class="label">Recepta 02 · La casa, en dades</p>
+<h1>La casa, en dades</h1>
+<span class="double-underline" aria-hidden="true"></span>
+<p class="subtitle">The true cost of a home in Catalonia</p>
 <p>Instructions for <a href="https://claude.ai">Claude</a> that work out <strong>everything buying a flat or house costs</strong> in any Catalan town: cash to close, monthly cost, mortgage on 30 vs 20 years, rate sensitivity and pre-purchase checks. Paste a listing, a price, or several at once. No accounts to connect.</p>
-
 <p>
   <a class="btn" href="https://github.com/fauscynthia/la-casa-en-dades/releases/latest">Download the skill</a>
-  <a class="btn" href="example-report.html">See an example report</a>
+  <a class="btn secondary" href="example-report.html">See an example report</a>
 </p>
+</div>
+<svg class="horizon" viewBox="0 0 440 180" aria-hidden="true" focusable="false">
+  <circle cx="318" cy="74" r="34" fill="#7A57C9"/>
+  <path d="M40 180 C 120 120, 200 96, 270 112 S 390 92, 460 70 V 200 H 40 Z" fill="#A29EAE"/>
+  <rect x="72" y="150" width="400" height="60" rx="4" fill="#B5562A"/>
+</svg>
+</header>
 
-<p>Released one chapter a week alongside a Catalan newsletter series. Chapter 01, the true cost of each flat, is out now; scoring, a tracking table and a nightly digest follow.</p>
+<main class="wrap">
+<p>Released one chapter a week alongside a Catalan newsletter series. Chapters 01 and 02 are out: the true cost of each flat, and your own fit score. A tracking table and a nightly digest follow.</p>
 
 <h2>Before installing: check it yourself</h2>
 <p>The skill is text only: instructions for Claude and a report template, no program. It connects to none of your accounts. All it does is look up municipal rates online and open the listings you give it. Don't take my word for it: download the <code>.zip</code>, upload it to a normal Claude chat and ask:</p>
-<p class="card">"Before I install this skill, read every file and explain in plain words what it does, whether it accesses anything beyond what it says, and whether anything looks suspicious."</p>
+<p class="prompt">"Before I install this skill, read every file and explain in plain words what it does, whether it accesses anything beyond what it says, and whether anything looks suspicious."</p>
 <p>No review is a guarantee, but you don't have to trust me. Do it with any skill you install. The full source is on <a href="https://github.com/fauscynthia/la-casa-en-dades">GitHub</a>.</p>
 
 <h2>Install</h2>
@@ -98,10 +197,27 @@
   <li>Start a new chat and type e.g. <strong>"How much does a €300,000 flat in Girona cost?"</strong>. The skill triggers by itself.</li>
 </ol>
 
+<div class="card">
+<h2>New · Score every flat on your own criteria</h2>
+<p>The same skill gives each listing you paste a <strong>0–100 fit score</strong> on your criteria: dealbreakers, what matters most to you, and your budget. It doesn't judge whether the price is fair.</p>
+<ol>
+  <li>If you already have the skill, update it: download <code>catalonia-house-cost.skill</code>, open the skill under <strong>Plugins → Skills</strong> and choose <strong>Upload new version</strong>. If that option isn't there, delete the skill and upload the <code>.zip</code>.</li>
+  <li>In a new chat, type <strong>"set up my criteria"</strong> and answer the questions.</li>
+  <li>Upload the <code>.skill</code> Claude gives you the same way, and <strong>keep the <code>scoring-profile.md</code></strong>: installing a newer version of the skill resets the criteria to the example.</li>
+</ol>
+</div>
+
 <p class="note"><strong>Disclaimer:</strong> a planning tool, not financial, tax or legal advice. Municipal data verified in 2026. It doesn't judge whether a price is fair or whether you can afford the mortgage. Confirm with a gestor, notary or your bank.</p>
 <p>Source, full instructions and how to contribute municipal data: <a href="https://github.com/fauscynthia/la-casa-en-dades">github.com/fauscynthia/la-casa-en-dades</a> · MIT licence.</p>
-</section>
-
 </main>
+</div>
+
+<footer>
+<div class="wrap">
+<p class="name">Cynthia</p>
+<p>La casa, en dades · <a href="https://cyncuriosia.substack.com">cyncuriosia.substack.com</a></p>
+</div>
+</footer>
+
 </body>
 </html>
