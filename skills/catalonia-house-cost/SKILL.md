@@ -34,7 +34,9 @@ table below, or from a live search when a town isn't in it yet.
 Reply in the same language the user wrote in (English, Spanish or Catalan). If it's
 ambiguous (e.g. they only paste a price and a town name), default to Catalan. Pasted
 listing text doesn't count: portals write in Spanish, so go by the user's own words, and
-if there are none, default to Catalan. Whichever
+if there are none, default to Catalan. Address the user in the singular, informal form:
+**tu** in Catalan (never «vosaltres»), **tú** in Spanish (never «vosotros» or «usted»), even
+when they buy as a couple. Whichever
 language you write in, keep the Catalan/Spanish legal and tax terms in their standard
 form — **ITP, IBI, taxa de residus, valor catastral, cèdula d'habitabilitat, nota
 simple, derrama, arres** — since those are the terms a gestor, notary or town hall will
@@ -119,7 +121,7 @@ label it `(est.)` or `(assumed)`.
 ### Several listings at once (batch mode)
 
 Only when the **user pastes two or more prices or listings into the chat** in one message.
-**Never** when another skill runs this one on a single listing (e.g. the alerts digest, a later chapter; not part of this package):
+**Never** when another skill runs this one on a single listing (e.g. the property-alerts-digest skill):
 that is always a default run with the full report, whatever else is in the conversation.
 
 1. Cap at **10**. If there are more, take the first 10 and say how many were left out.
@@ -191,6 +193,18 @@ could be higher).
 *Worked example:* €700,000 resale → 600,000×10% + 100,000×11% = **€71,000** (effective 10.14%).
 
 **New build** → not ITP. Instead **10% IVA + 1.5% AJD = 11.5%** of price.
+
+**Protected housing (VPO/HPO), resale** → ITP **7% flat** on the whole base, no bands
+(Codi tributari de Catalunya, llibre sisè, art. 641-1.b; ATC ITP guide, tariff *THP*,
+current for sales from 27 Jun 2025). No habitual-residence or age condition. Apply it when
+the listing says so (*VPO*, *HPO*, *protección oficial*, *protecció oficial*, *vivienda
+protegida*, *habitatge protegit*, *régimen de protección*) or the user does; if the wording
+is ambiguous (e.g. "antigua VPO", "descalificada"), use the general rate and flag it.
+In the report, show the general-rate figure too ("at the general rate ITP would be €X,
++€Y") and tell the user to confirm the qualificació is still in force with a gestor.
+*Worked example:* €260,000 VPO resale → **€18,200** (general rate: €26,000).
+A **new-build** VPO stays at 10% IVA + 1.5% AJD here; say a reduced IVA may apply and to
+check with the developer.
 
 **Reduced ITP (5%)** — for a habitual residence when the buyer is **35 or younger** at
 signing AND their IRPF taxable base is **≤ €36,000** (age cap raised from 32 by
@@ -357,6 +371,15 @@ costs can; any further flags go in this section as "More red flags in this listi
 above the generic checklist below. If only a price + town were given, show just the
 generic checklist.
 
+**Protected housing (VPO/HPO)**: when the 7% rate applies, these flags rank above
+all others, because they can block the purchase: the buyer must be registered in the
+Registre de Sol·licitants d'Habitatge amb Protecció Oficial and meet its conditions
+(income cap, no other home, habitual residence); the **maximum legal sale price** (the
+asking price must be within it, the bank's tasació is capped at it, and any payment above
+it is illegal); how long the qualificació has left; the administration's *tempteig i
+retracte* (right of first refusal); and an arres clause that returns the deposit if the
+buyer isn't approved.
+
 These are the things that quietly sink Catalan resale purchases; present as a checklist
 the user can take to the seller, agent, gestor or notary:
 
@@ -489,7 +512,13 @@ Run this when the user asks to set up, change or reset their fit-score criteria
 ("configura els meus criteris", "set up my criteria", "configura mis criterios"). Ask in
 the user's language; **default to Catalan** if unclear. Ask in **two or three short
 rounds** (a few questions per message, with the current/example value as a suggested
-answer the user can just accept), not one question at a time:
+answer the user can just accept), not one question at a time.
+
+If the user attaches a saved `scoring-profile.md` (e.g. after installing a newer version
+of the skill), read it first and use **its** values, not the example's, as the suggested
+answers. If they say to keep those values ("fes servir aquests valors"), skip the rounds:
+show the criteria and weights from the file in one message for confirmation, then deliver
+as below. Rounds:
 
 1. Budget: asking-price cap, and the price + work level where a penalty should start and
    be full (or "none").
@@ -589,7 +618,7 @@ it. Outline of what the report contains:
 # [Municipality] purchase — €[price] [resale/new build]
 
 **Assumptions used:** LTV [x]% · valor catastral [known €X / pending] ·
-comunidad €[x]/mo · mortgage [rate]% over [term]y (default 30y) · [reduced ITP? ]
+comunidad €[x]/mo · mortgage [rate]% over [term]y (default 30y) · [reduced ITP? / ITP 7% (protected housing)? ]
 · IBI rate [X.XXX% — source: ...]
 
 ## Top red flags in this listing  *(only if a listing was pasted/described; max 3)*
@@ -682,6 +711,7 @@ higher monthly, much less interest overall.*
 - Community fees + any pending derrama — from the seller.
 - Your actual mortgage rate/term — replaces the assumed [rate]%/[term]y.
 - Reduced-ITP eligibility — confirm with a gestor if you think you qualify.
+- Protected housing (if the 7% rate was used) — that the qualificació is still in force.
 ```
 
 When buy-vs-rent mode runs, append it as a clearly separate section AFTER the above,
@@ -690,7 +720,8 @@ break-even horizon, the assumptions used, and that appreciation is the biggest l
 
 ## Caveats to include once, briefly
 This is a planning estimate, not formal advice; a gestor or the bank confirms final
-figures. ITP rates per Decret-llei 5/2025 (Catalonia-wide, current as of 2026). IBI and
+figures. ITP rates per Decret-llei 5/2025 (Catalonia-wide, current as of 2026); protected
+housing 7% per art. 641-1.b of the Codi tributari. IBI and
 waste-tax figures come from the Municipal data table in this skill or, if pending, from
 a search of that municipality's current fiscal ordinances — the source and year are
 stated in the relevant section. If anything looks materially off, say so rather than

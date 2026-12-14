@@ -61,6 +61,7 @@
   /* Section headings: earth, single pen-stroke underline as wide as the words */
   h2 { display:inline-block; margin:var(--space-block) 0 14px; font-family:var(--font-display);
        font-weight:600; font-size:1.75rem; line-height:1.05; color:var(--earth); }
+  h3 { margin:22px 0 8px; font-family:var(--font-display); font-weight:600; font-size:1.2rem; color:var(--ink); }
   h2::after { content:""; display:block; height:4px; margin-top:6px; background:var(--earth); border-radius:var(--radius-line); }
 
   /* Steps: lilac discs, dusk text */
@@ -104,12 +105,12 @@
 <header class="hero">
 <div class="wrap">
 <p class="lang"><a href="#en">English ↓</a></p>
-<p class="label">Recepta 02 · La casa, en dades</p>
+<p class="label">Recepta 03 · La casa, en dades</p>
 <h1>La casa, en dades</h1>
 <span class="double-underline" aria-hidden="true"></span>
-<p>Instruccions per a <a href="https://claude.ai">Claude</a> que calculen <strong>tot el que costa comprar un pis o una casa</strong> a qualsevol municipi de Catalunya: efectiu per tancar, cost mensual, hipoteca a 30 i 20 anys, sensibilitat al tipus d'interès i comprovacions abans de comprar. Enganxa un anunci, un preu o diversos alhora. No cal connectar cap compte.</p>
+<p>Instruccions per a <a href="https://claude.ai">Claude</a> que calculen <strong>tot el que costa comprar un pis o una casa</strong> a qualsevol municipi de Catalunya: efectiu per tancar, cost mensual, hipoteca a 30 i 20 anys, sensibilitat al tipus d'interès i comprovacions abans de comprar. Enganxa un anunci, un preu o diversos alhora. Després, si vols, puntua cada pis amb els teus criteris i desa'ls tots en una taula de Notion.</p>
 <p>
-  <a class="btn" href="https://github.com/fauscynthia/la-casa-en-dades/releases/latest">Descarrega la skill</a>
+  <a class="btn" href="https://github.com/fauscynthia/la-casa-en-dades/releases/latest">Descarrega les skills</a>
   <a class="btn secondary" href="example-report.html">Mira un informe d'exemple</a>
 </p>
 </div>
@@ -121,21 +122,23 @@
 </header>
 
 <main class="wrap">
-<p>Es publica per capítols, un cada setmana, al costat de la sèrie <strong>«La casa, en dades»</strong>. Ara hi ha els capítols 01 i 02: el cost real de cada pis i la teva puntuació d'encaix.</p>
-<ul class="chapters">
-  <li class="out">00 · El problema, i com és el sistema · <a href="https://cyncuriosia.substack.com/p/filtrar-alertes-pisos-ia">Recepta 00</a></li>
-  <li class="out">01 · El cost real de cada pis · <a href="https://cyncuriosia.substack.com/p/quant-costa-comprar-un-pis-catalunya">Recepta 01</a></li>
-  <li class="out">02 · Com puntuar un pis · <a href="https://cyncuriosia.substack.com/p/com-puntuar-un-pis-ia">Recepta 02</a></li>
-  <li>03 · Tots els pisos en un sol lloc · properament</li>
-  <li>04 · Tot plegat, cada vespre · properament</li>
-</ul>
+<p><strong>Cinc passos, i pots parar a qualsevol.</strong> Cada pas s'afegeix a l'anterior, i el primer ja és útil sol:</p>
+<ol>
+  <li><strong>El cost real</strong> de cada pis. Només cal Claude, amb qualsevol pla.</li>
+  <li><strong>La teva puntuació</strong> de 0 a 100, amb els teus criteris.</li>
+  <li><strong>Una taula de Notion</strong> amb tots els pisos que mires.</li>
+  <li><strong>Les alertes dels portals</strong>, llegides del teu Gmail.</li>
+  <li><strong>Un correu cada vespre</strong> amb els pisos nous.</li>
+</ol>
+<p>Ja ho tenies instal·lat d'abans? Mira <a href="#actualitza">com actualitzar-ho</a>.</p>
 
-<h2>Abans d'instal·lar-la: comprova-la tu</h2>
+<h2>1 · El cost real de cada pis</h2>
+<h3>Abans d'instal·lar-la: comprova-la tu</h3>
 <p>La skill és només text: unes instruccions per a Claude i una plantilla d'informe, sense cap programa. No es connecta a cap compte teu (ni Gmail, ni Notion, ni el banc). L'únic que fa és buscar a internet els tipus municipals i obrir els anuncis que li passes. No cal que te'n refiïs de paraula: descarrega el <code>.zip</code>, puja'l a un xat normal de Claude i escriu:</p>
 <p class="prompt">«Abans d'instal·lar aquesta skill, llegeix tots els fitxers i explica'm en paraules senzilles què fa, si accedeix a res més del que diu i si hi veus res sospitós.»</p>
 <p>Cap revisió no és una garantia absoluta, però així no et cal fiar-te de mi. Fes-ho amb qualsevol skill que instal·lis. També en pots llegir tot el codi a <a href="https://github.com/fauscynthia/la-casa-en-dades">GitHub</a>.</p>
 
-<h2>Instal·lació</h2>
+<h3>Instal·lació (5 minuts)</h3>
 <p>Instal·la-la des d'un ordinador. Pujar skills des del mòbil encara és complicat. Un cop instal·lada, la pots fer servir també des del mòbil.</p>
 <ol>
   <li>Descarrega <code>catalonia-house-cost.zip</code>. <strong>No el descomprimeixis.</strong></li>
@@ -144,15 +147,43 @@
   <li>Obre un xat nou i escriu, per exemple, <strong>«Quant costa un pis de 300.000 € a Girona?»</strong>. La skill s'activa sola.</li>
 </ol>
 
-<div class="card">
-<h2>Nou · Puntua cada pis amb els teus criteris</h2>
-<p>La mateixa skill et dona una <strong>puntuació d'encaix de 0 a 100</strong> per a cada anunci que enganxis, amb els teus criteris: imprescindibles, el que més t'importa i el teu pressupost. No diu si el preu és just. Explicat a la <a href="https://cyncuriosia.substack.com/p/com-puntuar-un-pis-ia">Recepta 02</a>.</p>
+<h2>2 · La teva puntuació</h2>
+<p>La mateixa skill et dona una <strong>puntuació d'encaix de 0 a 100</strong> per a cada anunci que enganxis, amb els teus criteris: imprescindibles, criteris amb pes i penalitzacions. No diu si el preu és just. Explicat a la <a href="https://cyncuriosia.substack.com/p/com-puntuar-un-pis-ia">Recepta 02</a>.</p>
 <ol>
-  <li>Si ja tenies la skill, actualitza-la: descarrega <code>catalonia-house-cost.skill</code> i, a <strong>Plugins → Skills</strong>, obre la skill i tria <strong>Subir nueva versión</strong> (<strong>Upload new version</strong>). Si no hi veus l'opció, esborra-la i puja el <code>.zip</code>.</li>
   <li>En un xat nou, escriu <strong>«configura els meus criteris»</strong> i respon les preguntes.</li>
-  <li>Puja el <code>.skill</code> que et torna Claude de la mateixa manera, i <strong>desa't el <code>scoring-profile.md</code></strong>: si instal·les una versió nova de la skill, els criteris tornen a ser els d'exemple.</li>
+  <li>Claude et torna la skill amb els teus criteris. A <strong>Plugins → Skills</strong>, obre la skill i tria <strong>Subir nueva versión</strong> (<strong>Upload new version</strong>) per pujar-hi el <code>.skill</code>. Si no hi veus l'opció, esborra-la i puja el <code>.zip</code>.</li>
+  <li><strong>Desa't el <code>scoring-profile.md</code></strong>: si instal·les una versió nova de la skill, els criteris tornen a ser els d'exemple.</li>
 </ol>
+
+<h2>3 · Tots els pisos en una taula</h2>
+<p>Una segona skill, <strong>property-alerts-digest</strong>, desa cada pis que mires en una taula de Notion, <strong>«Seguiment de pisos»</strong>, amb l'informe i la puntuació a dins, i salta els repetits. Enganxa-hi anuncis, o connecta Gmail perquè llegeixi les alertes d'idealista, habitaclia i fotocasa. Quan te'n refiïs, una tasca programada ho fa cada vespre i t'envia un correu amb els pisos nous. Aquesta skill sí que escriu a Notion i, si la connectes, llegeix el teu Gmail (només lectura): revisa-la abans com la primera.</p>
+<ol>
+  <li>Descarrega <code>property-alerts-digest.zip</code> i puja'l sencer, com la primera skill.</li>
+  <li>Connecta <strong>Notion</strong> a <strong>Configuración → Conectores</strong> (<strong>Settings → Connectors</strong>).</li>
+  <li>En un xat nou, escriu <strong>«crea el meu seguiment de pisos»</strong>.</li>
+  <li>Enganxa uns quants anuncis i escriu <strong>«afegeix aquests pisos al seguiment»</strong>.</li>
+</ol>
+<p>Pots quedar-te aquí: només amb Notion, la taula ja funciona.</p>
+
+<h2>4 · Les alertes dels portals</h2>
+<p>Quan la taula ja et funcioni, connecta <strong>Gmail</strong> a <strong>Configuración → Conectores</strong> i desactiva totes les eines que envien o modifiquen correu: la skill només llegeix les alertes d'idealista, habitaclia i fotocasa. Desa les teves cerques als portals amb avisos per correu i escriu <strong>«processa les alertes»</strong>. Pas a pas: <a href="https://github.com/fauscynthia/la-casa-en-dades/blob/main/docs/configurar-alertes.md">configurar les alertes</a>.</p>
+
+<h2>5 · El correu del vespre</h2>
+<p>Quan te'n refiïs, una tasca programada de Claude processa les alertes cada vespre (per exemple, a les 19:00) i t'envia un correu amb els pisos nous. Activa només l'eina d'enviar de Gmail, i que et demani permís, i desa la tasca en mode automàtic (Auto). Cal un pla amb tasques programades. Pas a pas: <a href="https://github.com/fauscynthia/la-casa-en-dades/blob/main/docs/tasca-programada.md">la tasca del vespre</a>.</p>
+
+<div class="card" id="actualitza">
+<h2>Ja ho tenies? Actualitza</h2>
+<p>L'última versió de la skill de costos aplica l'ITP del 7% a la compra d'un habitatge de protecció oficial (VPO/HPO) de segona mà. Descarrega <code>catalonia-house-cost.skill</code> i puja'l amb <strong>Subir nueva versión</strong>, com al pas 2. Els criteris tornen a ser els d'exemple: escriu «configura els meus criteris», adjunta el <code>scoring-profile.md</code> que et vas desar i escriu <strong>«fes servir aquests valors»</strong>. Torna a pujar la skill que et retorna Claude.</p>
 </div>
+
+<h2>Les receptes</h2>
+<p>El sistema es va publicar recepta a recepta, al costat de la sèrie <strong>«La casa, en dades»</strong>. Cada recepta explica una peça, i com fer-ho també en paper.</p>
+<ul class="chapters">
+  <li class="out">00 · El problema, i com és el sistema · <a href="https://cyncuriosia.substack.com/p/filtrar-alertes-pisos-ia">Recepta 00</a></li>
+  <li class="out">01 · El cost real de cada pis · <a href="https://cyncuriosia.substack.com/p/quant-costa-comprar-un-pis-catalunya">Recepta 01</a></li>
+  <li class="out">02 · Com puntuar un pis · <a href="https://cyncuriosia.substack.com/p/com-puntuar-un-pis-ia">Recepta 02</a></li>
+  <li class="out">03 · Tots els pisos en un sol lloc · <a href="https://cyncuriosia.substack.com/p/seguiment-pisos-alertes-ia">Recepta 03</a></li>
+</ul>
 
 <p class="note"><strong>Avís:</strong> és una eina per planificar, no assessorament financer, fiscal ni legal. Les dades municipals es van verificar el 2026. No diu si un preu és just ni si et pots permetre la hipoteca. Confirma-ho amb un gestor, notari o el teu banc.</p>
 <p>Codi font, instruccions completes i com aportar dades municipals: <a href="https://github.com/fauscynthia/la-casa-en-dades">github.com/fauscynthia/la-casa-en-dades</a> · Llicència MIT.</p>
@@ -163,13 +194,13 @@
 <header class="hero">
 <div class="wrap">
 <p class="lang"><a href="#">↑ Català</a></p>
-<p class="label">Recepta 02 · La casa, en dades</p>
+<p class="label">Recepta 03 · La casa, en dades</p>
 <h1>La casa, en dades</h1>
 <span class="double-underline" aria-hidden="true"></span>
 <p class="subtitle">The true cost of a home in Catalonia</p>
-<p>Instructions for <a href="https://claude.ai">Claude</a> that work out <strong>everything buying a flat or house costs</strong> in any Catalan town: cash to close, monthly cost, mortgage on 30 vs 20 years, rate sensitivity and pre-purchase checks. Paste a listing, a price, or several at once. No accounts to connect.</p>
+<p>Instructions for <a href="https://claude.ai">Claude</a> that work out <strong>everything buying a flat or house costs</strong> in any Catalan town: cash to close, monthly cost, mortgage on 30 vs 20 years, rate sensitivity and pre-purchase checks. Paste a listing, a price, or several at once. Then, if you want, score each flat on your own criteria and keep them all in a Notion table.</p>
 <p>
-  <a class="btn" href="https://github.com/fauscynthia/la-casa-en-dades/releases/latest">Download the skill</a>
+  <a class="btn" href="https://github.com/fauscynthia/la-casa-en-dades/releases/latest">Download the skills</a>
   <a class="btn secondary" href="example-report.html">See an example report</a>
 </p>
 </div>
@@ -181,14 +212,23 @@
 </header>
 
 <main class="wrap">
-<p>Released one chapter a week alongside a Catalan newsletter series. Chapters 01 and 02 are out: the true cost of each flat, and your own fit score. A tracking table and a nightly digest follow.</p>
+<p><strong>Five steps, stop at any of them.</strong> Each step adds to the one before, and the first is useful on its own:</p>
+<ol>
+  <li><strong>The true cost</strong> of each flat. Only Claude needed, any plan.</li>
+  <li><strong>Your fit score</strong>, 0–100, on your own criteria.</li>
+  <li><strong>A Notion table</strong> of every flat you look at.</li>
+  <li><strong>The portals' alerts</strong>, read from your Gmail.</li>
+  <li><strong>An email every evening</strong> with the new flats.</li>
+</ol>
+<p>Installed it before? See <a href="#update">how to update</a>.</p>
 
-<h2>Before installing: check it yourself</h2>
+<h2>1 · The true cost of each flat</h2>
+<h3>Before installing: check it yourself</h3>
 <p>The skill is text only: instructions for Claude and a report template, no program. It connects to none of your accounts. All it does is look up municipal rates online and open the listings you give it. Don't take my word for it: download the <code>.zip</code>, upload it to a normal Claude chat and ask:</p>
 <p class="prompt">"Before I install this skill, read every file and explain in plain words what it does, whether it accesses anything beyond what it says, and whether anything looks suspicious."</p>
 <p>No review is a guarantee, but you don't have to trust me. Do it with any skill you install. The full source is on <a href="https://github.com/fauscynthia/la-casa-en-dades">GitHub</a>.</p>
 
-<h2>Install</h2>
+<h3>Install (5 minutes)</h3>
 <p>Install it from a computer. Uploading skills from a phone is still awkward. Once it's installed, you can use it from your phone too.</p>
 <ol>
   <li>Download <code>catalonia-house-cost.zip</code>. <strong>Don't unzip it.</strong></li>
@@ -197,15 +237,36 @@
   <li>Start a new chat and type e.g. <strong>"How much does a €300,000 flat in Girona cost?"</strong>. The skill triggers by itself.</li>
 </ol>
 
-<div class="card">
-<h2>New · Score every flat on your own criteria</h2>
-<p>The same skill gives each listing you paste a <strong>0–100 fit score</strong> on your criteria: dealbreakers, what matters most to you, and your budget. It doesn't judge whether the price is fair.</p>
+<h2>2 · Your fit score</h2>
+<p>The same skill gives each listing you paste a <strong>0–100 fit score</strong> on your criteria: dealbreakers, weighted criteria, and penalties. It doesn't judge whether the price is fair.</p>
 <ol>
-  <li>If you already have the skill, update it: download <code>catalonia-house-cost.skill</code>, open the skill under <strong>Plugins → Skills</strong> and choose <strong>Upload new version</strong>. If that option isn't there, delete the skill and upload the <code>.zip</code>.</li>
   <li>In a new chat, type <strong>"set up my criteria"</strong> and answer the questions.</li>
-  <li>Upload the <code>.skill</code> Claude gives you the same way, and <strong>keep the <code>scoring-profile.md</code></strong>: installing a newer version of the skill resets the criteria to the example.</li>
+  <li>Claude gives you the skill back with your criteria. Open the skill under <strong>Plugins → Skills</strong> and choose <strong>Upload new version</strong> to upload the <code>.skill</code>. If that option isn't there, delete the skill and upload the <code>.zip</code>.</li>
+  <li><strong>Keep the <code>scoring-profile.md</code></strong>: installing a newer version of the skill resets the criteria to the example.</li>
 </ol>
+
+<h2>3 · Every flat in one table</h2>
+<p>A second skill, <strong>property-alerts-digest</strong>, keeps every flat you look at in a Notion table, <strong>"Seguiment de pisos"</strong>, with the report and fit score inside, and skips repeats. Paste listings, or connect Gmail so it reads your idealista, habitaclia and fotocasa alerts. Once you trust it, a scheduled task does it every evening and emails you the new flats. This skill does write to Notion and, if you connect it, reads your Gmail (read-only): review it first, like the first one.</p>
+<ol>
+  <li>Download <code>property-alerts-digest.zip</code> and upload the whole file, like the first skill.</li>
+  <li>Connect <strong>Notion</strong> under <strong>Settings → Connectors</strong>.</li>
+  <li>In a new chat, type <strong>"set up my property tracker"</strong>.</li>
+  <li>Paste a few listings and type <strong>"add these flats to my tracker"</strong>.</li>
+</ol>
+<p>You can stop here: with Notion alone, the table works.</p>
+
+<h2>4 · The portals' alerts</h2>
+<p>Once the table works for you, connect <strong>Gmail</strong> under <strong>Settings → Connectors</strong> and turn off every tool that sends or changes email: the skill only reads the idealista, habitaclia and fotocasa alerts. Save your searches on the portals with email alerts and type <strong>"process the alerts"</strong>. Step by step: <a href="https://github.com/fauscynthia/la-casa-en-dades/blob/main/docs/setup-alerts.en.md">setting up the alerts</a>.</p>
+
+<h2>5 · The evening email</h2>
+<p>Once you trust it, a Claude scheduled task processes the alerts every evening (e.g. at 19:00) and emails you the new flats. Turn on only Gmail's send tool, set to ask, and save the task in Auto mode. Needs a plan with scheduled tasks. Step by step: <a href="https://github.com/fauscynthia/la-casa-en-dades/blob/main/docs/scheduled-task.en.md">the evening task</a>.</p>
+
+<div class="card" id="update">
+<h2>Installed it before? Update</h2>
+<p>The latest cost skill applies the 7% ITP rate to buying a second-hand officially protected home (VPO/HPO). Download <code>catalonia-house-cost.skill</code> and upload it with <strong>Upload new version</strong>, as in step 2. The criteria reset to the example: type "set up my criteria", attach the <code>scoring-profile.md</code> you kept and type <strong>"use these values"</strong>. Upload the skill Claude gives you back.</p>
 </div>
+
+<p>Released post by post alongside the Catalan newsletter series «La casa, en dades»: <a href="https://cyncuriosia.substack.com/p/filtrar-alertes-pisos-ia">Recepta 00</a> · <a href="https://cyncuriosia.substack.com/p/quant-costa-comprar-un-pis-catalunya">01</a> · <a href="https://cyncuriosia.substack.com/p/com-puntuar-un-pis-ia">02</a> · <a href="https://cyncuriosia.substack.com/p/seguiment-pisos-alertes-ia">03</a>.</p>
 
 <p class="note"><strong>Disclaimer:</strong> a planning tool, not financial, tax or legal advice. Municipal data verified in 2026. It doesn't judge whether a price is fair or whether you can afford the mortgage. Confirm with a gestor, notary or your bank.</p>
 <p>Source, full instructions and how to contribute municipal data: <a href="https://github.com/fauscynthia/la-casa-en-dades">github.com/fauscynthia/la-casa-en-dades</a> · MIT licence.</p>

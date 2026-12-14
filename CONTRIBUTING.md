@@ -20,5 +20,5 @@ The skill's accuracy depends on the **Municipal data table** in
 ## Pull requests
 
 Pull requests aren't merged here. This repository is published from a separate working
-copy, so a merged change would be overwritten by the next chapter. Open an issue instead
+copy, so a merged change would be overwritten by the next update. Open an issue instead
 (bug, wrong number, unclear step) and I'll add the change with its source.
